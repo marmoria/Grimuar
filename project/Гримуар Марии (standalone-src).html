@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Гримуар Марии · финансовый альманах</title>
+<template id="__bundler_thumbnail" data-bg-color="#1B3A2B">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1B3A2B"/>
+    <rect x="320" y="180" width="560" height="440" rx="6" fill="#EFE3C2" stroke="#C09635" stroke-width="3"/>
+    <rect x="320" y="180" width="560" height="68" fill="#1B3A2B"/>
+    <line x1="320" y1="252" x2="880" y2="252" stroke="#C09635" stroke-width="2"/>
+    <circle cx="600" cy="430" r="120" fill="#7A1F1F" stroke="#C09635" stroke-width="4"/>
+    <text x="600" y="478" text-anchor="middle" font-family="Georgia, serif" font-size="140" fill="#F1E2B6">M</text>
+    <text x="600" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#F1E2B6" letter-spacing="6">ГРИМУАР</text>
+  </svg>
+</template>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* пергамент */
+  --bg:#EFE3C2;
+  --bg2:#E8DAB2;
+  --bg3:#DFCC99;
+  --bg-deep:#D6BF82;
+
+  /* чернила */
+  --ink:#2A1E10;
+  --ink2:#3D2D18;
+  --muted:#75593A;
+  --faint:#A88C66;
+
+  /* изумруд */
+  --green:#1B3A2B;
+  --green2:#264F3A;
+  --green3:#3E7A57;
+  --greenl:#D9E5D5;
+
+  /* бордо */
+  --red:#581818;
+  --red2:#7A1F1F;
+  --redl:#EBD8D4;
+
+  /* полуночные чернила */
+  --navy:#0F1B33;
+  --navy2:#1B2B4E;
+  --navyl:#D8DDE8;
+
+  /* антикварное золото */
+  --gold:#7A5A14;
+  --gold2:#9C7A1F;
+  --gold3:#C09635;
+  --gold4:#E0B848;
+  --goldl:#F1E2B6;
+
+  --border:rgba(122,90,20,0.30);
+  --border2:rgba(122,90,20,0.55);
+  --border3:rgba(122,90,20,0.75);
+
+  --serif:'IM Fell English SC','IM Fell English','Cormorant Garamond',Georgia,serif;
+  --serif-it:'IM Fell English','Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','Courier New',Courier,monospace;
+}
+
+html,body{min-height:100%}
+body{
+  font-family:var(--mono);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(192,150,53,0.18), transparent 55%),
+    radial-gradient(ellipse at 88% 92%, rgba(88,24,24,0.10), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(43,30,18,0.05), transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.6;
+  padding:14px;
+}
+
+/* лёгкая зернистость пергамента */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.35;
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNDAnIGhlaWdodD0nMjQwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMicgc2VlZD0nNScvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwLjE2ICAwIDAgMCAwIDAuMTAgIDAgMCAwIDAgMC4wNSAgMCAwIDAgMC4xOCAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoJTIzbiknLz48L3N2Zz4=");
+  mix-blend-mode:multiply;
+}
+
+.app{
+  position:relative;
+  border:1px solid var(--border3);
+  border-radius:2px;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(122,90,20,0.15),
+    0 1px 0 rgba(255,250,230,0.6) inset,
+    0 25px 60px -25px rgba(43,30,18,0.45),
+    0 4px 14px -6px rgba(43,30,18,0.30);
+  background:linear-gradient(180deg, rgba(255,248,225,0.35), rgba(214,191,130,0.05));
+}
+
+/* ───── шапка ───── */
+.hdr{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(192,150,53,0.18), transparent 55%),
+    linear-gradient(180deg, #234433 0%, #1B3A2B 100%);
+  padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:3px double var(--gold3);
+}
+.hdr::after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--gold3);opacity:.4;
+}
+.hdr-l{display:flex;align-items:center;gap:16px}
+
+/* сургучная печать */
+.crest{
+  width:54px;height:54px;flex-shrink:0;position:relative;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%, #B4111A, #7A1F1F 60%, #4A0F0F 100%);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.4),
+    0 0 0 3px rgba(192,150,53,0.35),
+    0 0 0 4px rgba(0,0,0,0.3),
+    inset 0 -4px 8px rgba(0,0,0,0.45),
+    inset 0 4px 6px rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);
+  color:#F1E2B6;
+  font-size:24px;
+  text-shadow:0 1px 0 rgba(0,0,0,0.5);
+}
+.crest::before{
+  content:"";position:absolute;inset:5px;border-radius:50%;
+  border:1px dashed rgba(241,226,182,0.35);
+}
+
+.hdr-title{
+  color:#F1E2B6;
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:400;
+  letter-spacing:2px;
+  line-height:1;
+  text-shadow:0 1px 0 rgba(0,0,0,0.4);
+}
+.hdr-sub{
+  font-family:var(--serif-it);
+  font-style:italic;
+  font-size:13px;
+  color:rgba(241,226,182,0.7);
+  margin-top:5px;
+  letter-spacing:0.5px;
+}
+.hdr-sub::before{content:"❦ ";color:var(--gold3)}
+
+.hdr-badge{
+  font-family:var(--serif);
+  border:1px solid var(--gold3);
+  border-radius:2px;
+  padding:6px 14px 5px;
+  font-size:13px;
+  color:#F1E2B6;
+  letter-spacing:1.5px;
+  background:rgba(0,0,0,0.18);
+  text-transform:uppercase;
+  position:relative;
+}
+.hdr-badge::before,.hdr-badge::after{
+  content:"✦";color:var(--gold3);font-size:10px;margin:0 6px;vertical-align:1px;
+}
+
+/* ───── навигация ───── */
+.nav{
+  background:linear-gradient(180deg, #264F3A 0%, #1B3A2B 100%);
+  display:flex;
+  overflow-x:auto;
+  border-bottom:1px solid rgba(192,150,53,0.35);
+  padding:0 6px;
+}
+.nb{
+  position:relative;
+  padding:11px 16px 10px;
+  font-family:var(--serif);
+  font-size:14px;
+  color:rgba(241,226,182,0.55);
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  cursor:pointer;
+  white-space:nowrap;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.nb:hover{color:#F1E2B6}
+.nb.on{
+  color:var(--gold4);
+  border-bottom-color:var(--gold3);
+  text-shadow:0 0 12px rgba(224,184,72,0.4);
+}
+.nb.on::before{
+  content:"❧";position:absolute;left:50%;top:-2px;transform:translateX(-50%);
+  font-size:8px;color:var(--gold3);
+}
+
+/* ───── основная область ───── */
+.main{padding:18px;position:relative;z-index:1}
+.sec{display:none}
+.sec.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+
+/* ───── KPI ───── */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:14px}
+.kpi{
+  background:linear-gradient(180deg, rgba(255,248,225,0.55), rgba(232,218,178,0.25));
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold2);
+  border-radius:2px;
+  padding:11px 13px 12px;
+  position:relative;
+  box-shadow:0 1px 0 rgba(255,250,230,0.5) inset;
+}
+.kpi::before{
+  content:"";position:absolute;top:0;left:0;width:8px;height:8px;
+  border-top:1px solid var(--gold2);border-left:1px solid var(--gold2);
+  margin:-1px 0 0 -1px;
+}
+.kpi::after{
+  content:"";position:absolute;bottom:0;right:0;width:8px;height:8px;
+  border-bottom:1px solid var(--gold2);border-right:1px solid var(--gold2);
+  margin:0 -1px -1px 0;
+}
+.kpi-l{
+  font-family:var(--serif);
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.kpi-v{
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:400;
+  line-height:1;
+  color:var(--ink);
+  letter-spacing:0.5px;
+}
+.kpi-v.pos{color:var(--green2)}
+.kpi-v.neg{color:var(--red2)}
+.kpi-v.warn{color:var(--gold)}
+.kpi-v.navy{color:var(--navy2)}
+.kpi-s{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:5px;font-style:normal}
+
+/* ───── карточки ───── */
+.card{
+  background:linear-gradient(180deg, rgba(255,248,225,0.6), rgba(232,218,178,0.3));
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:14px 16px 16px;
+  margin-bottom:12px;
+  position:relative;
+  box-shadow:0 1px 0 rgba(255,250,230,0.5) inset;
+}
+.card.ga{border-left:3px solid var(--green3)}
+.card.ra{border-left:3px solid var(--red2)}
+.card.na{border-left:3px solid var(--navy2)}
+.card.aa{border-left:3px solid var(--gold2)}
+
+.ct{
+  font-family:var(--serif);
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--ink2);
+  margin-bottom:12px;
+  font-weight:400;
+  display:flex;align-items:center;gap:10px;
+}
+.ct::before{content:"❦";color:var(--gold2);font-size:13px;letter-spacing:0}
+.ct::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg, var(--border2), transparent);
+}
+
+.row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px dotted rgba(122,90,20,0.18);
+}
+.row:last-child{border-bottom:none}
+.rl{font-family:var(--serif-it);font-style:italic;font-size:13px;color:var(--muted);letter-spacing:0.3px;flex:1;min-width:0;padding-right:8px;text-wrap:pretty}
+.rv{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink)}
+.rv.pos{color:var(--green2)}
+.rv.neg{color:var(--red2)}
+
+/* ───── сургучные печати-метки ───── */
+.pill{
+  display:inline-block;
+  padding:2px 9px 1px;
+  border-radius:2px;
+  font-family:var(--serif);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  border:1px solid;
+}
+.pill.g{background:var(--greenl);color:var(--green2);border-color:rgba(38,79,58,0.4)}
+.pill.r{background:var(--redl);color:var(--red2);border-color:rgba(122,31,31,0.4)}
+.pill.n{background:var(--navyl);color:var(--navy2);border-color:rgba(27,43,78,0.4)}
+.pill.a{background:var(--goldl);color:var(--gold);border-color:rgba(122,90,20,0.5)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.qbar{height:6px;background:rgba(122,90,20,0.18);border-radius:1px;overflow:hidden;margin-top:8px;border:1px solid rgba(122,90,20,0.15)}
+.qfill{height:100%}
+
+/* ───── протокол / антикризисное заклинание ───── */
+.proto{
+  background:
+    repeating-linear-gradient(135deg, rgba(122,31,31,0.04) 0 6px, transparent 6px 14px),
+    var(--redl);
+  border:1px solid rgba(122,31,31,0.35);
+  border-left:3px solid var(--red2);
+  border-radius:2px;
+  padding:14px 16px;
+}
+.proto-title{
+  font-family:var(--serif);
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--red2);
+  font-weight:400;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.proto-title::before{content:"⚜";font-size:14px}
+.pstep{display:flex;gap:10px;padding:5px 0;font-size:12px;color:var(--ink2);font-family:var(--mono)}
+.pnum{
+  background:var(--red2);
+  color:#F1E2B6;
+  border-radius:50%;
+  width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);
+  font-size:11px;
+  font-weight:400;
+  flex-shrink:0;
+  margin-top:0;
+  border:1px solid rgba(0,0,0,0.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);
+  letter-spacing:0;
+}
+
+/* ───── инфо ───── */
+.info{
+  background:
+    repeating-linear-gradient(45deg, rgba(122,90,20,0.04) 0 8px, transparent 8px 18px),
+    var(--goldl);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold2);
+  border-radius:2px;
+  padding:12px 16px;
+  margin-bottom:12px;
+  font-size:12px;
+  color:var(--ink2);
+  line-height:1.7;
+}
+.info-l{
+  font-family:var(--serif);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--gold);
+  font-weight:400;
+  margin-bottom:5px;
+  display:flex;align-items:center;gap:7px;
+}
+.info-l::before{content:"✦";font-size:10px}
+
+/* ───── подвкладки ───── */
+.sub-tabs{
+  display:flex;gap:0;margin-bottom:14px;
+  border:1px solid var(--border2);
+  border-radius:2px;overflow:hidden;width:fit-content;
+  background:rgba(255,248,225,0.4);
+}
+.st{
+  padding:7px 16px 6px;
+  font-family:var(--serif);
+  font-size:12px;
+  color:var(--muted);
+  background:none;
+  border:none;
+  border-right:1px solid var(--border);
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+.st:last-child{border-right:none}
+.st.on{background:linear-gradient(180deg,#264F3A,#1B3A2B);color:var(--gold4)}
+
+/* ───── таблицы ───── */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono)}
+.tbl th{
+  text-align:left;
+  padding:8px 8px;
+  font-family:var(--serif);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  color:var(--muted);
+  border-bottom:1px solid var(--border2);
+  font-weight:400;
+  background:rgba(214,191,130,0.20);
+}
+.tbl td{
+  padding:6px 8px;
+  border-bottom:1px dotted rgba(122,90,20,0.15);
+  vertical-align:middle;
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(192,150,53,0.10)}
+.tbl input,.tbl select{
+  background:transparent;
+  border:none;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--ink);
+  width:100%;
+  outline:none;
+  padding:1px 2px;
+}
+.tbl input:focus,.tbl select:focus{
+  background:rgba(255,248,225,0.9);
+  border-radius:2px;
+  outline:1px solid var(--gold3);
+  outline-offset:-1px;
+}
+.tbl select{cursor:pointer}
+
+/* кнопка добавления — пунктирная рамка под старый формуляр */
+.add-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(241,226,182,0.4);
+  border:1px dashed var(--border2);
+  border-radius:2px;
+  padding:8px 14px;
+  font-size:12px;
+  font-family:var(--serif);
+  color:var(--gold);
+  cursor:pointer;
+  width:100%;
+  justify-content:center;
+  margin-top:10px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+}
+.add-btn:hover{background:var(--goldl);color:var(--ink2);border-color:var(--border3)}
+.add-btn::before{content:"✦"}
+
+/* ───── полосы воронки ───── */
+.vbar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0;
+  border-bottom:1px dotted rgba(122,90,20,0.18);
+}
+.vbar-item:last-child{border-bottom:none}
+.vbar-name{flex:0 0 130px;font-size:13px;font-weight:600;font-family:var(--mono)}
+.vbar-sum{flex:0 0 90px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+.vbar{
+  flex:1;height:7px;
+  background:rgba(122,90,20,0.18);
+  border-radius:1px;overflow:hidden;
+  border:1px solid rgba(122,90,20,0.20);
+}
+.vbar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold2),var(--gold3));
+  box-shadow:0 0 6px rgba(192,150,53,0.4) inset;
+}
+.vbar-pct{flex:0 0 38px;font-family:var(--serif);font-size:13px;color:var(--gold);font-weight:400;text-align:right}
+.vbar-wei{flex:0 0 100px;font-family:var(--mono);font-size:12px;color:var(--green2);font-weight:700;text-align:right}
+
+/* ───── экспорт-кнопки ───── */
+.exp-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 16px;
+  border-radius:2px;
+  font-family:var(--serif);
+  font-size:13px;letter-spacing:1px;
+  cursor:pointer;
+  border:1px solid var(--border2);
+  background:rgba(255,248,225,0.5);
+  color:var(--ink);
+  width:100%;
+  margin-bottom:7px;
+  text-align:left;
+  text-transform:uppercase;
+}
+.exp-btn:hover{background:var(--goldl);border-color:var(--border3)}
+.exp-btn.prim{
+  background:linear-gradient(180deg,#264F3A,#1B3A2B);
+  color:var(--gold4);
+  border-color:#1B3A2B;
+}
+.exp-btn.prim:hover{background:linear-gradient(180deg,#2E5C44,#234433);color:#F1E2B6}
+.exp-btn::before{content:"❧";color:var(--gold2);font-size:14px}
+.exp-btn.prim::before{color:var(--gold4)}
+
+/* ───── редактор тегов (этапы, типы) ───── */
+.stage-editor{
+  background:rgba(214,191,130,0.18);
+  border:1px solid var(--border);
+  border-radius:2px;
+  padding:12px;
+  margin-top:10px;
+}
+.stage-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.stag{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,248,225,0.7);
+  border:1px solid var(--border2);
+  border-radius:2px;
+  padding:3px 4px 3px 10px;
+  font-size:11px;
+  font-family:var(--mono);
+  color:var(--ink2);
+}
+.stag button{
+  background:none;border:none;cursor:pointer;
+  color:var(--red2);font-size:14px;line-height:1;
+  padding:0 4px;
+  font-family:var(--serif);
+}
+.sadd{display:flex;gap:7px;align-items:center}
+.sadd input{
+  border:1px solid var(--border2);
+  border-radius:2px;
+  padding:5px 9px;
+  font-size:12px;
+  font-family:var(--mono);
+  background:rgba(255,248,225,0.7);
+  color:var(--ink);
+  outline:none;flex:1;
+}
+.sadd input:focus{outline:1px solid var(--gold3);outline-offset:-1px}
+.sadd button{
+  padding:6px 12px;
+  background:linear-gradient(180deg,#264F3A,#1B3A2B);
+  color:var(--gold4);
+  border:1px solid #1B3A2B;
+  border-radius:2px;
+  font-size:11px;
+  font-family:var(--serif);
+  cursor:pointer;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.sadd button:hover{background:linear-gradient(180deg,#2E5C44,#234433);color:#F1E2B6}
+
+/* ───── график ───── */
+.chart-wrap{position:relative;height:200px;width:100%}
+
+/* ───── цветные индикаторы в выпадающих списках ───── */
+.tbl select{
+  border-left:3px solid transparent;
+  padding-left:6px;
+  font-weight:600;
+  transition:color .15s, border-color .15s;
+}
+.tbl select.sel-g{color:var(--green2);border-left-color:var(--green3);background:rgba(217,229,213,0.45)}
+.tbl select.sel-n{color:var(--navy2);border-left-color:var(--navy2);background:rgba(216,221,232,0.5)}
+.tbl select.sel-a{color:var(--gold);border-left-color:var(--gold2);background:rgba(241,226,182,0.5)}
+.tbl select.sel-r{color:var(--red2);border-left-color:var(--red2);background:rgba(235,216,212,0.55)}
+.tbl select.sel-m{color:var(--muted);border-left-color:var(--faint);background:rgba(214,191,130,0.18)}
+.tbl select option{font-weight:600;background:#F8EFD2}
+.tbl select option.opt-g{color:var(--green2)}
+.tbl select option.opt-n{color:var(--navy2)}
+.tbl select option.opt-a{color:var(--gold)}
+.tbl select option.opt-r{color:var(--red2)}
+.tbl select option.opt-m{color:var(--muted)}
+.tbl select:focus{outline:1px solid var(--gold3);outline-offset:-1px}
+
+/* ───── летопись / 12 лун ───── */
+.month-cell{
+  font-family:var(--serif);
+  font-size:14px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--ink2);
+  font-weight:400;
+  padding-left:2px;
+}
+.month-cell.current{color:var(--gold);font-weight:700;position:relative}
+.month-cell.current::before{content:"▸";color:var(--gold3);margin-right:5px}
+.month-cell.closed{color:var(--green2)}
+.month-cell.plan{color:var(--navy2);opacity:.85}
+
+.year-total td{
+  padding-top:11px;padding-bottom:11px;
+  border-top:1px double var(--gold2);
+  border-bottom:1px solid var(--gold2)!important;
+  background:rgba(241,226,182,0.45);
+  font-weight:700;
+}
+.year-total td:first-child{
+  font-family:var(--serif);
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--ink2);
+  font-weight:400;
+  font-size:13px;
+}
+.num-pos{color:var(--green2);font-weight:700}
+.num-neg{color:var(--red2);font-weight:700}
+.num-warn{color:var(--gold);font-weight:700}
+.num-muted{color:var(--muted)}
+.num-r{text-align:right}
+
+.pct-cell{display:flex;align-items:center;gap:6px}
+.pct-bar{
+  position:relative;
+  height:8px;flex:1;
+  background:rgba(122,90,20,0.15);
+  border:1px solid rgba(122,90,20,0.20);
+  border-radius:1px;
+  overflow:hidden;
+  min-width:36px;
+}
+.pct-bar-fill{
+  position:absolute;left:0;top:0;bottom:0;
+  background:linear-gradient(90deg,var(--red2) 0%,var(--gold2) 50%,var(--green3) 100%);
+  background-size:200% 100%;
+}
+.pct-num{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:700;
+  min-width:34px;
+  text-align:right;
+  color:var(--ink2);
+}
+
+/* инпут-цифры в настройках */
+.setting-input{
+  width:46px;
+  border:1px solid var(--border2);
+  border-radius:2px;
+  padding:3px 7px;
+  font-family:var(--mono);
+  font-size:12px;
+  text-align:right;
+  background:rgba(255,248,225,0.7);
+  color:var(--ink);
+  outline:none;
+}
+.setting-input:focus{outline:1px solid var(--gold3);outline-offset:-1px}
+.setting-input.wide{width:90px}
+
+/* большой подвал-цитата */
+.epigraph{
+  font-family:var(--serif-it);
+  font-style:italic;
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+  padding:14px 20px 18px;
+  border-top:1px solid var(--border);
+  background:rgba(214,191,130,0.10);
+  letter-spacing:0.3px;
+}
+.epigraph::before,.epigraph::after{content:" ✦ ";color:var(--gold3);font-style:normal}
+
+@media(max-width:520px){
+  body{padding:6px;font-size:11.5px}
+  .two{grid-template-columns:1fr}
+  .hdr{padding:14px 14px;flex-wrap:wrap;gap:10px}
+  .hdr-title{font-size:18px;letter-spacing:1.4px}
+  .hdr-sub{font-size:11px}
+  .crest{width:44px;height:44px;font-size:20px}
+  .nb{padding:9px 11px;font-size:12px;letter-spacing:1px}
+  .main{padding:12px}
+  .kpi-v{font-size:20px}
+  .ct{font-size:13px;letter-spacing:1.4px}
+}
+</style>
+</head>
+<body>
+
+<h2 style="position:absolute;left:-9999px">Гримуар Марии · финансовый альманах 2026</h2>
+
+<div class="app">
+
+<!-- ═══ ШАПКА ═══ -->
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="crest">M</div>
+    <div>
+      <div class="hdr-title">Гримуар Марии</div>
+      <div class="hdr-sub">Финансовый альманах · MMXXVI</div>
+    </div>
+  </div>
+  <div class="hdr-badge">Осторожный месяц</div>
+</div>
+
+<!-- ═══ НАВИГАЦИЯ ═══ -->
+<div class="nav">
+  <button class="nb on" onclick="nav('hub',this)">Кабинет</button>
+  <button class="nb" onclick="nav('year',this)">12 лун</button>
+  <button class="nb" onclick="nav('cf',this)">Казна</button>
+  <button class="nb" onclick="nav('buro',this)">Гильдия</button>
+  <button class="nb" onclick="nav('apt',this)">Обители</button>
+  <button class="nb" onclick="nav('life',this)">Очаг</button>
+  <button class="nb" onclick="nav('debts',this)">Обеты</button>
+  <button class="nb" onclick="nav('export',this)">Свиток</button>
+</div>
+
+<div class="main">
+
+<!-- ═══ КАБИНЕТ (HUB) ═══ -->
+<div class="sec on" id="s-hub">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">В сундуке</div><div class="kpi-v warn">0 ₽</div><div class="kpi-s">внеси остатки</div></div>
+    <div class="kpi"><div class="kpi-l">Прогноз к новолунию</div><div class="kpi-v pos">+35 000 ₽</div><div class="kpi-s">после обязательств</div></div>
+    <div class="kpi"><div class="kpi-l">Из Гильдии</div><div class="kpi-v navy">48 400 ₽</div><div class="kpi-s">факт · май</div></div>
+    <div class="kpi"><div class="kpi-l">Свободные монеты</div><div class="kpi-v neg">−167 600 ₽</div><div class="kpi-s">vs minimum 120к</div></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="card ga">
+        <div class="ct">Гильдия · май</div>
+        <div class="row"><span class="rl">Приход факт</span><span class="rv pos">150 000 ₽</span></div>
+        <div class="row"><span class="rl">Маржа</span><span class="rv">121 000 ₽</span></div>
+        <div class="row"><span class="rl">Воронка (взв.)</span><span class="rv" style="color:var(--gold)">600 000 ₽</span></div>
+        <div class="row"><span class="rl">Потенциал</span><span class="rv">900 000 ₽</span></div>
+      </div>
+      <div class="card na">
+        <div class="ct">Обители</div>
+        <div class="row"><span class="rl">Валовый сбор</span><span class="rv">200 000 ₽</span></div>
+        <div class="row"><span class="rl">Операц. прибыль</span><span class="rv">95 000 ₽</span></div>
+        <div class="row"><span class="rl">Мой поток</span><span class="rv neg">−5 000 ₽</span></div>
+        <div class="row"><span class="rl">Заполненность</span><span class="rv" style="color:var(--gold)">48%</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card aa">
+        <div class="ct">Личная свобода</div>
+        <div class="row"><span class="rl">Личные доходы</span><span class="rv pos">45 400 ₽</span></div>
+        <div class="row"><span class="rl">Личные расходы</span><span class="rv neg">93 000 ₽</span></div>
+        <div class="row"><span class="rl">Минимум Марии</span><span class="rv" style="color:var(--gold)">120 000 ₽</span></div>
+        <div class="qbar"><div class="qfill" style="width:38%;background:linear-gradient(90deg,var(--red2),var(--gold2))"></div></div>
+        <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-top:6px">38% от минимума покрыто</div>
+      </div>
+      <div class="proto" style="margin-top:12px">
+        <div class="proto-title">Заклинание в час нужды</div>
+        <div class="pstep"><div class="pnum">I</div><span>Сверить ближайшие обязательства казны</span></div>
+        <div class="pstep"><div class="pnum">II</div><span>Поторопить выплаты — выставить счета</span></div>
+        <div class="pstep"><div class="pnum">III</div><span>Перенести всё необязательное на новый месяц</span></div>
+        <div class="pstep"><div class="pnum">IV</div><span>Не корить себя. Действовать строго по системе.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 12 ЛУН (ГОД) ═══ -->
+<div class="sec" id="s-year">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Гильдия · год</div><div class="kpi-v pos">3 070 000 ₽</div><div class="kpi-s">приход 2026 · план</div></div>
+    <div class="kpi"><div class="kpi-l">Доход Марии · год</div><div class="kpi-v navy">986 400 ₽</div><div class="kpi-s">∑ за 12 лун</div></div>
+    <div class="kpi"><div class="kpi-l">Обители · поток</div><div class="kpi-v pos">+44 000 ₽</div><div class="kpi-s">итог по году</div></div>
+    <div class="kpi"><div class="kpi-l">На минимуме</div><div class="kpi-v warn">3 / 12</div><div class="kpi-s">лун ≥ 120 000 ₽</div></div>
+  </div>
+
+  <div class="card aa">
+    <div class="ct">Летопись · 12 лун 2026</div>
+    <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:10px">4 закрытые луны · 1 текущая · 7 в замысле. Май — точка сборки года.</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr>
+        <th style="width:64px">Луна</th>
+        <th style="width:88px;text-align:right">Гильдия ₽</th>
+        <th style="width:78px;text-align:right">Маржа</th>
+        <th style="width:78px;text-align:right">Д. Марии</th>
+        <th style="width:88px;text-align:right">Обители ₽</th>
+        <th style="width:75px;text-align:right">Поток О.</th>
+        <th style="width:75px;text-align:right">Очаг +</th>
+        <th style="width:75px;text-align:right">Очаг −</th>
+        <th style="width:80px;text-align:right">Свободно</th>
+        <th style="width:110px">К минимуму</th>
+        <th style="width:100px">Статус</th>
+      </tr></thead>
+      <tbody id="year-body">
+        <tr><td><span class="month-cell closed">Янв</span></td><td class="num-r">120 000</td><td class="num-r">95 000</td><td class="num-r num-pos">38 000</td><td class="num-r">180 000</td><td class="num-r num-neg">−8 000</td><td class="num-r num-pos">48 000</td><td class="num-r num-neg">88 000</td><td class="num-r num-neg">−48 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:40%"></div></div><span class="pct-num">40%</span></div></td><td><span class="pill g">Скреплено</span></td></tr>
+        <tr><td><span class="month-cell closed">Фев</span></td><td class="num-r">90 000</td><td class="num-r">72 000</td><td class="num-r num-pos">28 800</td><td class="num-r">165 000</td><td class="num-r num-neg">−12 000</td><td class="num-r num-pos">38 800</td><td class="num-r num-neg">92 000</td><td class="num-r num-neg">−65 200</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:32%"></div></div><span class="pct-num">32%</span></div></td><td><span class="pill g">Скреплено</span></td></tr>
+        <tr><td><span class="month-cell closed">Мар</span></td><td class="num-r">200 000</td><td class="num-r">165 000</td><td class="num-r num-pos">66 000</td><td class="num-r">195 000</td><td class="num-r num-neg">−3 000</td><td class="num-r num-pos">76 000</td><td class="num-r num-neg">95 000</td><td class="num-r num-neg">−22 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:63%"></div></div><span class="pct-num">63%</span></div></td><td><span class="pill g">Скреплено</span></td></tr>
+        <tr><td><span class="month-cell closed">Апр</span></td><td class="num-r">180 000</td><td class="num-r">148 000</td><td class="num-r num-pos">59 200</td><td class="num-r">210 000</td><td class="num-r num-pos">+2 000</td><td class="num-r num-pos">71 200</td><td class="num-r num-neg">90 000</td><td class="num-r num-neg">−16 800</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:59%"></div></div><span class="pct-num">59%</span></div></td><td><span class="pill g">Скреплено</span></td></tr>
+        <tr style="background:rgba(241,226,182,0.35)"><td><span class="month-cell current">Май</span></td><td class="num-r">150 000</td><td class="num-r">121 000</td><td class="num-r num-warn">48 400</td><td class="num-r">200 000</td><td class="num-r num-neg">−5 000</td><td class="num-r num-warn">45 400</td><td class="num-r num-neg">93 000</td><td class="num-r num-neg">−52 600</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:38%"></div></div><span class="pct-num">38%</span></div></td><td><span class="pill a">Текущая</span></td></tr>
+        <tr><td><span class="month-cell plan">Июн</span></td><td class="num-r">250 000</td><td class="num-r">200 000</td><td class="num-r num-pos">80 000</td><td class="num-r">220 000</td><td class="num-r num-pos">+8 000</td><td class="num-r num-pos">88 000</td><td class="num-r num-neg">95 000</td><td class="num-r num-neg">−7 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:73%"></div></div><span class="pct-num">73%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Июл</span></td><td class="num-r">280 000</td><td class="num-r">225 000</td><td class="num-r num-pos">90 000</td><td class="num-r">260 000</td><td class="num-r num-pos">+15 000</td><td class="num-r num-pos">105 000</td><td class="num-r num-neg">100 000</td><td class="num-r num-pos">+5 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:88%"></div></div><span class="pct-num">88%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Авг</span></td><td class="num-r">300 000</td><td class="num-r">240 000</td><td class="num-r num-pos">96 000</td><td class="num-r">290 000</td><td class="num-r num-pos">+22 000</td><td class="num-r num-pos">118 000</td><td class="num-r num-neg">100 000</td><td class="num-r num-pos">+18 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:98%"></div></div><span class="pct-num">98%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Сен</span></td><td class="num-r">320 000</td><td class="num-r">256 000</td><td class="num-r num-pos">102 400</td><td class="num-r">240 000</td><td class="num-r num-pos">+12 000</td><td class="num-r num-pos">114 400</td><td class="num-r num-neg">95 000</td><td class="num-r num-pos">+19 400</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:95%"></div></div><span class="pct-num">95%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Окт</span></td><td class="num-r">350 000</td><td class="num-r">280 000</td><td class="num-r num-pos">112 000</td><td class="num-r">220 000</td><td class="num-r num-pos">+8 000</td><td class="num-r num-pos">120 000</td><td class="num-r num-neg">95 000</td><td class="num-r num-pos">+25 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:100%"></div></div><span class="pct-num num-pos">100%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Ноя</span></td><td class="num-r">380 000</td><td class="num-r">304 000</td><td class="num-r num-pos">121 600</td><td class="num-r">200 000</td><td class="num-r num-pos">+5 000</td><td class="num-r num-pos">126 600</td><td class="num-r num-neg">100 000</td><td class="num-r num-pos">+26 600</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:100%"></div></div><span class="pct-num num-pos">106%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr><td><span class="month-cell plan">Дек</span></td><td class="num-r">450 000</td><td class="num-r">360 000</td><td class="num-r num-pos">144 000</td><td class="num-r">180 000</td><td class="num-r num-muted">0</td><td class="num-r num-pos">144 000</td><td class="num-r num-neg">110 000</td><td class="num-r num-pos">+34 000</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:100%"></div></div><span class="pct-num num-pos">120%</span></div></td><td><span class="pill n">Замысел</span></td></tr>
+        <tr class="year-total"><td>Итого</td><td class="num-r">3 070 000</td><td class="num-r">2 466 000</td><td class="num-r num-pos">986 400</td><td class="num-r">2 560 000</td><td class="num-r num-pos">+44 000</td><td class="num-r num-pos">1 095 400</td><td class="num-r num-neg">1 153 000</td><td class="num-r num-neg">−83 600</td><td><div class="pct-cell"><div class="pct-bar"><div class="pct-bar-fill" style="width:68%"></div></div><span class="pct-num">68%</span></div></td><td><span style="font-family:var(--serif-it);font-style:italic;font-size:11px;color:var(--muted)">средн. в мес.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card ga">
+      <div class="ct">Пульс года · доход Марии по лунам</div>
+      <div class="chart-wrap" style="height:240px"><canvas id="yearChart" role="img" aria-label="Доход Марии по месяцам 2026"></canvas></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted)">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#264F3A;vertical-align:middle;margin-right:5px;border-radius:1px"></span>скреплено</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#C09635;vertical-align:middle;margin-right:5px;border-radius:1px"></span>текущая</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#1B2B4E;opacity:.55;vertical-align:middle;margin-right:5px;border-radius:1px"></span>замысел</span>
+        <span><span style="display:inline-block;width:14px;height:0;border-top:1.5px dashed #7A1F1F;vertical-align:middle;margin-right:5px"></span>минимум 120к</span>
+      </div>
+    </div>
+    <div class="card na">
+      <div class="ct">Точки силы года</div>
+      <div class="row"><span class="rl">Лучшая луна</span><span class="rv pos">Дек · 144 000 ₽</span></div>
+      <div class="row"><span class="rl">Худшая луна</span><span class="rv neg">Фев · 28 800 ₽</span></div>
+      <div class="row"><span class="rl">Первый плюс</span><span class="rv">Июл · +5 000 ₽</span></div>
+      <div class="row"><span class="rl">На минимуме с</span><span class="rv" style="color:var(--gold)">Окт · 120 000 ₽</span></div>
+      <div class="row"><span class="rl">Среднее в месяц</span><span class="rv">82 200 ₽</span></div>
+      <div class="row"><span class="rl">Дефицит года</span><span class="rv neg">−83 600 ₽</span></div>
+      <div class="row"><span class="rl">Воронка · потенциал</span><span class="rv" style="color:var(--gold)">+540 000 ₽</span></div>
+      <div class="row"><span class="rl">Цель к Новому году</span><span class="rv pos">сундук 200к</span></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="info-l">Чтение пергамента</div>
+    Закрытая луна — факт, переписать нельзя. Текущая — пересобирается каждое утро. Замысел — план месяца, который вырастает из воронки Гильдии и плана броней Обителей. Сводка обновляется по мере закрытия лун.
+  </div>
+</div>
+
+<!-- ═══ КАЗНА ═══ -->
+<div class="sec" id="s-cf">
+  <div class="info">
+    <div class="info-l">Принцип</div>
+    Каждый приход и расход — отдельной строкой и с датой. Переводы за бронирования — по факту. «Островок» — единой строкой раз в месяц.
+  </div>
+
+  <div class="card ga">
+    <div class="ct">Календарь монет · май 2026</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr>
+        <th style="width:58px">Дата</th>
+        <th style="width:80px">Поток</th>
+        <th>Описание</th>
+        <th style="width:90px">Приход ₽</th>
+        <th style="width:90px">Расход ₽</th>
+        <th style="width:80px">Статус</th>
+        <th style="width:90px">Приоритет</th>
+      </tr></thead>
+      <tbody id="cf-body">
+        <tr><td><input type="text" value="18.05"/></td><td><select><option>Гильдия</option><option>Обители</option><option>Личное</option><option>Обеты</option><option>Иное</option></select></td><td><input type="text" value="Аванс · Ольгино"/></td><td><input type="number" value="150000" style="color:var(--green2);font-weight:700"/></td><td><input type="number"/></td><td><select><option>В пути</option><option>Скреплено</option><option>Замысел</option></select></td><td><select><option>Высокий</option><option>Нерушимое</option><option>Средний</option></select></td></tr>
+        <tr><td><input type="text" value="19.05"/></td><td><select><option>Обители</option><option>Гильдия</option><option>Личное</option></select></td><td><input type="text" value="Бронь Троицкий · Суточно"/></td><td><input type="number" value="8500" style="color:var(--green2);font-weight:700"/></td><td><input type="number"/></td><td><select><option>В пути</option><option>Скреплено</option></select></td><td><select><option>Средний</option><option>Высокий</option></select></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Личное</option><option>Гильдия</option><option>Обители</option></select></td><td><input type="text" value="Уля — кров (раз в месяц)"/></td><td><input type="number"/></td><td><input type="number" value="25000" style="color:var(--red2);font-weight:700"/></td><td><select><option>Нерушимое</option><option>Замысел</option></select></td><td><select><option>Нерушимое</option><option>Высокий</option></select></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Личное</option><option>Гильдия</option></select></td><td><input type="text" value="Уля — жизнь (нед. 1)"/></td><td><input type="number"/></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><select><option>Нерушимое</option><option>Замысел</option></select></td><td><select><option>Нерушимое</option></select></td></tr>
+        <tr><td><input type="text" value="24.05"/></td><td><select><option>Обеты</option><option>Личное</option><option>Гильдия</option></select></td><td><input type="text" value="Банк · кредит"/></td><td><input type="number"/></td><td><input type="number" value="45000" style="color:var(--red2);font-weight:700"/></td><td><select><option>Нерушимое</option><option>Замысел</option></select></td><td><select><option>Нерушимое</option></select></td></tr>
+        <tr><td><input type="text" value="28.05"/></td><td><select><option>Личное</option><option>Гильдия</option></select></td><td><input type="text" value="Уля — жизнь (нед. 2)"/></td><td><input type="number"/></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><select><option>Нерушимое</option><option>Замысел</option></select></td><td><select><option>Нерушимое</option></select></td></tr>
+        <tr><td><input type="text" value="31.05"/></td><td><select><option>Обители</option><option>Гильдия</option><option>Личное</option></select></td><td><input type="text" value="Островок · выплата за месяц"/></td><td><input type="number" value="32000" style="color:var(--green2);font-weight:700"/></td><td><input type="number"/></td><td><select><option>В пути</option><option>Скреплено</option></select></td><td><select><option>Высокий</option><option>Средний</option></select></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addCF()">добавить запись</button>
+  </div>
+
+  <div class="card na">
+    <div class="ct">Прогноз остатка по дням</div>
+    <div class="chart-wrap"><canvas id="cashChart" role="img" aria-label="Прогноз кассового остатка мая 2026"></canvas></div>
+  </div>
+</div>
+
+<!-- ═══ ГИЛЬДИЯ (БЮРО) ═══ -->
+<div class="sec" id="s-buro">
+  <div class="sub-tabs">
+    <button class="st on" onclick="subTab('buro','proj',this)">Проекты</button>
+    <button class="st" onclick="subTab('buro','sales',this)">Воронка</button>
+    <button class="st" onclick="subTab('buro','settings',this)">Справочники</button>
+  </div>
+
+  <div id="buro-proj">
+    <div class="kgrid">
+      <div class="kpi"><div class="kpi-l">Приход факт</div><div class="kpi-v pos">150 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Маржа</div><div class="kpi-v pos">121 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Налог 6%</div><div class="kpi-v warn">9 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Доход Марии</div><div class="kpi-v navy">48 400 ₽</div></div>
+    </div>
+    <div class="card ga">
+      <div class="ct">Проекты · май 2026</div>
+      <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Объект</th><th style="width:130px">Этап</th><th style="width:95px">Приход ₽</th><th style="width:90px">Прям. расх.</th><th style="width:85px">Маржа</th><th style="width:80px">Д. Марии</th><th style="width:80px">Статус</th><th>Комментарий</th></tr></thead>
+        <tbody id="buro-body">
+          <tr><td><input type="text" value="Ольгино"/></td><td><select id="ss1"></select></td><td><input type="number" value="150000" onchange="calcRow(this)"/></td><td><input type="number" value="20000" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--green2);font-weight:700">121 000</td><td class="dc" style="color:var(--navy2);font-weight:700">48 400</td><td><span class="pill g">Скреплено</span></td><td><input type="text" value="Аванс. Следующий — 30.05"/></td></tr>
+          <tr><td><input type="text" value="Покер-клуб"/></td><td><select id="ss2"></select></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--muted)">—</td><td class="dc" style="color:var(--muted)">—</td><td><span class="pill a">В пути</span></td><td><input type="text" value="КП отправлено"/></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <button class="add-btn" onclick="addProj()">добавить проект</button>
+    </div>
+  </div>
+
+  <div id="buro-sales" style="display:none">
+    <div class="info"><div class="info-l">Воронка</div>600 000 ₽ — взвешенный прогноз. Возвращайся к этому пергаменту каждую неделю.</div>
+    <div class="card ga">
+      <div class="ct">Воронка будущих монет</div>
+      <div id="vlist">
+        <div class="vbar-item">
+          <div class="vbar-name">Покер-клуб</div>
+          <div class="vbar-sum">600 000 ₽</div>
+          <div class="vbar"><div class="vbar-fill" style="width:60%"></div></div>
+          <div class="vbar-pct">60%</div>
+          <div class="vbar-wei">360 000 ₽</div>
+        </div>
+        <div class="vbar-item">
+          <div class="vbar-name">Ольгино</div>
+          <div class="vbar-sum">300 000 ₽</div>
+          <div class="vbar"><div class="vbar-fill" style="width:80%"></div></div>
+          <div class="vbar-pct">80%</div>
+          <div class="vbar-wei">240 000 ₽</div>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addVoronka()">добавить сделку</button>
+    </div>
+  </div>
+
+  <div id="buro-settings" style="display:none">
+    <div class="card aa">
+      <div class="ct">Этапы проекта · редактор</div>
+      <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:10px">Добавляй свои этапы — появятся в списках всех проектов</div>
+      <div class="stage-editor">
+        <div class="stage-list" id="stage-list"></div>
+        <div class="sadd"><input type="text" id="si" placeholder="Новый этап…"/><button onclick="addStage()">+ добавить</button></div>
+      </div>
+    </div>
+    <div class="card na" style="margin-top:12px">
+      <div class="ct">Типы дохода · редактор</div>
+      <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:10px">Гильдия, Сайты, Музыка, Консультации — и всё, что ещё придумаешь</div>
+      <div class="stage-editor">
+        <div class="stage-list" id="itype-list"></div>
+        <div class="sadd"><input type="text" id="iti" placeholder="Новый тип…"/><button onclick="addIType()">+ добавить</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ОБИТЕЛИ (АПАРТЫ) ═══ -->
+<div class="sec" id="s-apt">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Валовый сбор</div><div class="kpi-v pos">200 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Операц. прибыль</div><div class="kpi-v pos">95 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Мой поток</div><div class="kpi-v neg">−5 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Заполненность</div><div class="kpi-v warn">48%</div><div class="qbar"><div class="qfill" style="width:48%;background:linear-gradient(90deg,var(--gold2),var(--gold3))"></div></div></div>
+  </div>
+
+  <div class="card na">
+    <div class="ct">Обители · май 2026</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Объект</th><th style="width:54px">Ночей</th><th style="width:54px">Дост.</th><th style="width:58px">Загруз.</th><th style="width:88px">Доход ₽</th><th style="width:78px">Комисс.</th><th style="width:78px">Опер. расх.</th><th style="width:78px">Прибыль</th><th style="width:78px">Кредит</th><th style="width:78px">Поток ₽</th></tr></thead>
+      <tbody id="apt-body">
+        <tr><td><input type="text" value="Троицкий"/></td><td><input type="number" value="18" onchange="calcApt(this)"/></td><td><input type="number" value="31" onchange="calcApt(this)"/></td><td class="al" style="color:var(--gold)">58%</td><td><input type="number" value="120000" onchange="calcApt(this)"/></td><td><input type="number" value="36000" onchange="calcApt(this)"/></td><td><input type="number" value="25000" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--green2);font-weight:700">59 000</td><td><input type="number" value="40000" onchange="calcApt(this)"/></td><td class="af" style="color:var(--red2);font-weight:700">−1 000</td></tr>
+        <tr><td><input type="text" value="Куйбышева"/></td><td><input type="number" value="12" onchange="calcApt(this)"/></td><td><input type="number" value="31" onchange="calcApt(this)"/></td><td class="al" style="color:var(--red2)">39%</td><td><input type="number" value="80000" onchange="calcApt(this)"/></td><td><input type="number" value="24000" onchange="calcApt(this)"/></td><td><input type="number" value="20000" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--green2);font-weight:700">36 000</td><td><input type="number" value="30000" onchange="calcApt(this)"/></td><td class="af" style="color:var(--red2);font-weight:700">−4 000</td></tr>
+        <tr><td><input type="text" value="Партнёрский 1"/></td><td><input type="number"/></td><td><input type="number"/></td><td class="al" style="color:var(--muted)">—</td><td><input type="number"/></td><td>—</td><td>—</td><td class="ap" style="color:var(--muted)">—</td><td>—</td><td class="af" style="color:var(--green2);font-weight:700">+2 000</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addApt()">добавить обитель</button>
+  </div>
+
+  <div class="card aa">
+    <div class="ct">Поступления от броней · май</div>
+    <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:10px">Каждая бронь — отдельной строкой. «Островок» — единой суммой раз в месяц.</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th style="width:58px">Дата</th><th>Объект</th><th style="width:120px">Источник</th><th style="width:90px">Сумма ₽</th><th style="width:80px">Статус</th><th>Примечание</th></tr></thead>
+      <tbody id="apt-inc">
+        <tr><td><input type="text" value="03.05"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Суточно</option><option>Броневик</option><option>Островок</option><option>Авито</option><option>Яндекс Путешествия</option><option>101 Отель</option><option>Прямая бронь</option></select></td><td><input type="number" value="12000" style="color:var(--green2);font-weight:700"/></td><td><select><option>Скреплено</option><option>В пути</option></select></td><td><input type="text" value="3–6 мая"/></td></tr>
+        <tr><td><input type="text" value="08.05"/></td><td><select><option>Куйбышева</option><option>Троицкий</option><option>Партнёрский</option></select></td><td><select><option>Броневик</option><option>Суточно</option><option>Островок</option><option>Авито</option><option>Яндекс Путешествия</option><option>101 Отель</option><option>Прямая бронь</option></select></td><td><input type="number" value="9500" style="color:var(--green2);font-weight:700"/></td><td><select><option>Скреплено</option><option>В пути</option></select></td><td><input type="text" value="8–10 мая"/></td></tr>
+        <tr><td><input type="text" value="31.05"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Островок</option><option>Суточно</option><option>Броневик</option><option>Авито</option><option>Яндекс Путешествия</option><option>101 Отель</option><option>Прямая бронь</option></select></td><td><input type="number" value="32000" style="color:var(--green2);font-weight:700"/></td><td><select><option>В пути</option><option>Скреплено</option></select></td><td><input type="text" value="Итог за май"/></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addAptInc()">добавить поступление</button>
+  </div>
+</div>
+
+<!-- ═══ ОЧАГ (ЖИЗНЬ) ═══ -->
+<div class="sec" id="s-life">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Личные доходы</div><div class="kpi-v pos">45 400 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Личные расходы</div><div class="kpi-v neg">93 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Минимум Марии</div><div class="kpi-v warn">120 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Дефицит</div><div class="kpi-v neg">−167 600 ₽</div></div>
+  </div>
+
+  <div class="card ra">
+    <div class="ct">Поддержка Ули · расписание</div>
+    <div style="font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--muted);margin-bottom:10px">Кров — раз в месяц. На жизнь — раз в неделю (~11 250 ₽ × 4). Итого ≈ 70 000 ₽/мес.</div>
+    <table class="tbl">
+      <thead><tr><th style="width:58px">Дата</th><th style="width:130px">Тип</th><th style="width:90px">Сумма ₽</th><th style="width:90px">Статус</th><th>Примечание</th></tr></thead>
+      <tbody id="ulya-body">
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Кров (мес.)</option><option>Жизнь (нед.)</option><option>Учёба</option><option>Разовое</option></select></td><td><input type="number" value="25000" style="color:var(--red2);font-weight:700"/></td><td><span class="pill r">Нерушимое</span></td><td><input type="text" value="Кров · май"/></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Жизнь (нед.)</option><option>Кров (мес.)</option><option>Учёба</option></select></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><span class="pill r">Нерушимое</span></td><td><input type="text" value="Неделя 1"/></td></tr>
+        <tr><td><input type="text" value="28.05"/></td><td><select><option>Жизнь (нед.)</option><option>Кров (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td><td><input type="text" value="Неделя 2"/></td></tr>
+        <tr><td><input type="text" value="04.06"/></td><td><select><option>Жизнь (нед.)</option><option>Кров (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td><td><input type="text" value="Неделя 3 (июнь)"/></td></tr>
+        <tr><td><input type="text" value="11.06"/></td><td><select><option>Жизнь (нед.)</option><option>Кров (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td><td><input type="text" value="Неделя 4 (июнь)"/></td></tr>
+      </tbody>
+    </table>
+    <button class="add-btn" onclick="addUlya()">добавить платёж Уле</button>
+  </div>
+
+  <div class="card aa">
+    <div class="ct">Личные расходы · май 2026</div>
+    <table class="tbl">
+      <thead><tr><th style="width:58px">Дата</th><th style="width:160px">Категория</th><th>Описание</th><th style="width:90px">Расход ₽</th><th style="width:90px">Статус</th></tr></thead>
+      <tbody id="life-body">
+        <tr><td><input type="text" value="22.05"/></td><td><select><option>Поддержка Славы/кот</option><option>Здоровье/красота</option><option>Еда/быт</option><option>Обучение/психолог</option><option>Прочее</option></select></td><td><input type="text" value="Кот"/></td><td><input type="number" value="3000" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td></tr>
+        <tr><td><input type="text" value="26.05"/></td><td><select><option>Здоровье/красота</option><option>Поддержка Славы/кот</option><option>Еда/быт</option><option>Обучение/психолог</option></select></td><td><input type="text" value="Восстановление, красота"/></td><td><input type="number" value="20000" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td></tr>
+      </tbody>
+    </table>
+    <button class="add-btn" onclick="addLife()">добавить расход</button>
+  </div>
+
+  <div class="info" style="background:repeating-linear-gradient(45deg, rgba(38,79,58,0.05) 0 8px, transparent 8px 18px), var(--greenl);border-color:rgba(38,79,58,0.35);border-left-color:var(--green3)">
+    <div class="info-l" style="color:var(--green2)">Магия дисциплины</div>
+    Личный минимум — это не каприз. Это топливо всей системы. Без него остальная магия не работает.
+  </div>
+</div>
+
+<!-- ═══ ОБЕТЫ (ДОЛГИ) ═══ -->
+<div class="sec" id="s-debts">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Общий остаток</div><div class="kpi-v warn">0 ₽</div><div class="kpi-s">внеси фактические суммы</div></div>
+    <div class="kpi"><div class="kpi-l">Платежи/мес</div><div class="kpi-v">0 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Ближайший</div><div class="kpi-v">0 ₽</div></div>
+  </div>
+  <div class="card ra">
+    <div class="ct">Обеты и обязательства</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Кредитор</th><th style="width:82px">Тип</th><th style="width:84px">Остаток ₽</th><th style="width:80px">Платёж/мес</th><th style="width:46px">День</th><th style="width:58px">Ставка</th><th>Источник</th><th style="width:90px">Приоритет</th></tr></thead>
+      <tbody id="debt-body">
+        <tr><td><input type="text" value="Миша / Апарт."/></td><td><select><option>Обители</option><option>Кредит</option><option>Займ</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" value="15" style="width:35px"/></td><td><input type="number" value="0" style="width:50px"/></td><td><select><option>Обители</option><option>Гильдия</option><option>Личное</option></select></td><td><span class="pill a">Высокий</span></td></tr>
+        <tr><td><input type="text" value="Банк / кредит"/></td><td><select><option>Кредит</option><option>Займ</option><option>Обители</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" value="10" style="width:35px"/></td><td><input type="number" value="0" style="width:50px"/></td><td><select><option>Общий поток</option><option>Гильдия</option></select></td><td><span class="pill r">Нерушимое</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addDebt()">добавить обет</button>
+  </div>
+  <div class="info" style="background:repeating-linear-gradient(45deg, rgba(38,79,58,0.05) 0 8px, transparent 8px 18px), var(--greenl);border-color:rgba(38,79,58,0.35);border-left-color:var(--green3)">
+    <div class="info-l" style="color:var(--green2)">Важно помнить</div>
+    Обет — это проект с датой завершения, а не приговор.
+  </div>
+</div>
+
+<!-- ═══ СВИТОК (АНАЛИЗ / ЭКСПОРТ) ═══ -->
+<div class="sec" id="s-export">
+  <div class="card aa">
+    <div class="ct">Экспорт пергамента</div>
+    <button class="exp-btn prim" onclick="exportCSV()">Скачать CSV</button>
+    <button class="exp-btn" onclick="exportJSON()">Скачать JSON</button>
+    <button class="exp-btn" onclick="copyData()">Скопировать для анализа</button>
+    <div id="cmsg" style="margin-top:8px;font-family:var(--serif-it);font-style:italic;font-size:12px;color:var(--green2);display:none">Скопировано. Вставь в следующее послание.</div>
+  </div>
+  <div class="card ga">
+    <div class="ct">Быстрый анализ · отправить мне</div>
+    <button class="exp-btn" onclick="sendPrompt('Проанализируй мой финансовый штаб за май 2026. Бюро: приход 150к, маржа 121к, доход Марии 48.4к, воронка взвешенная 600к. Апарты: доход 200к, поток -5к, загрузка 48%. Личные: расходы 93к, доходы 45.4к, минимум 120к. Что делать прямо сейчас для выхода в плюс? Дай конкретный план на 2 недели.')">Анализ текущей ситуации</button>
+    <button class="exp-btn" onclick="sendPrompt('Составь план выхода на личный минимум 120 000 руб в месяц. Сейчас покрываю 45 400 руб. Бюро, апарты, сайты, музыка — все источники. Что в первую очередь?')">Путь к минимуму 120к</button>
+    <button class="exp-btn" onclick="sendPrompt('Апарты: Троицкий загрузка 58%, поток -1к. Куйбышева загрузка 39%, поток -4к. Оба в минусе. Разбери детально — где теряем, что улучшить по загрузке и ценообразованию?')">Разбор обителей</button>
+    <button class="exp-btn" onclick="sendPrompt('У меня несколько источников дохода: дизайн-бюро, апартаменты, сайты, пишу песни. Как структурировать учёт и расставить приоритеты для максимального роста?')">Стратегия по источникам</button>
+  </div>
+  <div class="card na">
+    <div class="ct">Настройки альманаха</div>
+    <div class="row"><span class="rl">Налог Гильдии</span><span><input type="number" value="6" class="setting-input"/> %</span></div>
+    <div class="row"><span class="rl">Доля Ильи</span><span><input type="number" value="30" class="setting-input"/> %</span></div>
+    <div class="row"><span class="rl">Доля Марии</span><span><input type="number" value="40" class="setting-input"/> %</span></div>
+    <div class="row"><span class="rl">Комиссия Виктории</span><span><input type="number" value="30" class="setting-input"/> %</span></div>
+    <div class="row"><span class="rl">Минимум Марии</span><span><input type="number" value="120000" class="setting-input wide"/> ₽</span></div>
+    <div class="row"><span class="rl">Норма месяца</span><span><input type="number" value="250000" class="setting-input wide"/> ₽</span></div>
+    <div class="row"><span class="rl">Цель / рост</span><span><input type="number" value="600000" class="setting-input wide"/> ₽</span></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="epigraph">Дисциплина — это магия, которая всегда срабатывает</div>
+
+</div><!-- /app -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let stages=['КП','Аванс','Замеры','Концепция','Согласование','Проектирование','Авт. надзор','Сдача','Доработки','На паузе','Закрыто'];
+let itypes=['Дизайн-Гильдия','Обители','Сайты','Музыка / Песни','Консультации','Иное'];
+
+function nav(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='cf') setTimeout(initChart,100);
+  if(id==='buro') setTimeout(renderStages,50);
+  if(id==='year') setTimeout(initYearChart,100);
+}
+
+function subTab(sec,tab,btn){
+  ['proj','sales','settings'].forEach(t=>{const el=document.getElementById(sec+'-'+t);if(el)el.style.display='none';});
+  document.querySelectorAll('.st').forEach(b=>b.classList.remove('on'));
+  document.getElementById(sec+'-'+tab).style.display='block';
+  btn.classList.add('on');
+  if(tab==='settings') renderStages();
+}
+
+function renderStages(){
+  const sl=document.getElementById('stage-list');
+  if(sl) sl.innerHTML=stages.map((s,i)=>`<div class="stag">${s}<button onclick="rmStage(${i})" aria-label="Удалить">&times;</button></div>`).join('');
+  const il=document.getElementById('itype-list');
+  if(il) il.innerHTML=itypes.map((t,i)=>`<div class="stag">${t}<button onclick="rmIType(${i})" aria-label="Удалить">&times;</button></div>`).join('');
+  updateSelects();
+}
+
+function updateSelects(){
+  document.querySelectorAll('[id^="ss"]').forEach(sel=>{
+    const cur=sel.value;
+    sel.innerHTML=stages.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('');
+  });
+}
+
+function addStage(){const i=document.getElementById('si'),v=i.value.trim();if(v&&!stages.includes(v)){stages.push(v);i.value='';renderStages();}}
+function rmStage(i){stages.splice(i,1);renderStages();}
+function addIType(){const i=document.getElementById('iti'),v=i.value.trim();if(v&&!itypes.includes(v)){itypes.push(v);i.value='';renderStages();}}
+function rmIType(i){itypes.splice(i,1);renderStages();}
+
+let projCnt=3;
+function addProj(){
+  const id=projCnt++;
+  const sel=`<select id="ss${id}">${stages.map(s=>`<option>${s}</option>`).join('')}</select>`;
+  document.getElementById('buro-body').insertAdjacentHTML('beforeend',
+    `<tr><td><input type="text" placeholder="Объект"/></td><td>${sel}</td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--muted)">—</td><td class="dc" style="color:var(--muted)">—</td><td><span class="pill a">Новый</span></td><td><input type="text" placeholder="Комментарий"/></td></tr>`);
+}
+
+function calcRow(inp){
+  const tr=inp.closest('tr');
+  const ns=tr.querySelectorAll('input[type=number]');
+  const inc=parseFloat(ns[0].value)||0,exp=parseFloat(ns[1].value)||0;
+  const m=inc-inc*0.06-exp;
+  const d=m>0?m*0.4:0;
+  const mc=tr.querySelector('.mc'),dc=tr.querySelector('.dc');
+  if(mc){mc.textContent=m>0?Math.round(m).toLocaleString('ru'):'—';mc.style.color=m>0?'var(--green2)':'var(--muted)';}
+  if(dc){dc.textContent=d>0?Math.round(d).toLocaleString('ru'):'—';dc.style.color=d>0?'var(--navy2)':'var(--muted)';}
+}
+
+function calcApt(inp){
+  const tr=inp.closest('tr');
+  const ns=tr.querySelectorAll('input[type=number]');
+  if(ns.length<5)return;
+  const n=parseFloat(ns[0].value)||0,a=parseFloat(ns[1].value)||0;
+  const inc=parseFloat(ns[2].value)||0,comm=parseFloat(ns[3].value)||0,op=parseFloat(ns[4].value)||0;
+  const cr=parseFloat(ns[5]?ns[5].value:0)||0;
+  const prf=inc-comm-op,flow=prf-cr,load=a>0?Math.round(n/a*100):0;
+  const al=tr.querySelector('.al'),ap=tr.querySelector('.ap'),af=tr.querySelector('.af');
+  if(al){al.textContent=load+'%';al.style.color=load>60?'var(--green2)':load>40?'var(--gold)':'var(--red2)';}
+  if(ap){ap.textContent=prf.toLocaleString('ru');ap.style.color=prf>0?'var(--green2)':'var(--red2)';}
+  if(af){af.textContent=(flow>=0?'':'\u2212')+Math.abs(flow).toLocaleString('ru');af.style.color=flow>=0?'var(--green2)':'var(--red2)';}
+}
+
+function addCF(){document.getElementById('cf-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Гильдия</option><option>Обители</option><option>Личное</option><option>Обеты</option><option>Иное</option></select></td><td><input type="text" placeholder="Описание"/></td><td><input type="number" style="color:var(--green2);font-weight:700"/></td><td><input type="number" style="color:var(--red2);font-weight:700"/></td><td><select><option>В пути</option><option>Скреплено</option><option>Замысел</option></select></td><td><select><option>Средний</option><option>Высокий</option><option>Нерушимое</option><option>Низкий</option></select></td></tr>`);}
+function addAptInc(){document.getElementById('apt-inc').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Суточно</option><option>Броневик</option><option>Островок</option><option>Авито</option><option>Яндекс Путешествия</option><option>101 Отель</option><option>Прямая бронь</option></select></td><td><input type="number" style="color:var(--green2);font-weight:700"/></td><td><select><option>В пути</option><option>Скреплено</option></select></td><td><input type="text" placeholder="Примечание"/></td></tr>`);}
+function addApt(){document.getElementById('apt-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="Объект"/></td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td class="al" style="color:var(--muted)">—</td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--muted)">—</td><td><input type="number" onchange="calcApt(this)"/></td><td class="af" style="color:var(--muted)">—</td></tr>`);}
+function addUlya(){document.getElementById('ulya-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Кров (мес.)</option><option>Жизнь (нед.)</option><option>Учёба</option><option>Разовое</option></select></td><td><input type="number" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td><td><input type="text" placeholder="Примечание"/></td></tr>`);}
+function addLife(){document.getElementById('life-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Здоровье/красота</option><option>Поддержка Славы/кот</option><option>Еда/быт</option><option>Обучение/психолог</option><option>Прочее</option></select></td><td><input type="text" placeholder="Описание"/></td><td><input type="number" style="color:var(--red2);font-weight:700"/></td><td><span class="pill a">Замысел</span></td></tr>`);}
+function addDebt(){document.getElementById('debt-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="Кредитор"/></td><td><select><option>Кредит</option><option>Займ</option><option>Обители</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" style="width:35px"/></td><td><input type="number" value="0" style="width:50px"/></td><td><select><option>Общий поток</option><option>Гильдия</option><option>Обители</option></select></td><td><span class="pill a">Средний</span></td></tr>`);}
+
+function addVoronka(){
+  const n=prompt('Клиент / объект:')||'Новый';
+  const s=parseInt(prompt('Сумма ₽:')||'0');
+  const p=parseInt(prompt('Вероятность %:')||'50');
+  const w=Math.round(s*p/100);
+  document.getElementById('vlist').insertAdjacentHTML('beforeend',
+    `<div class="vbar-item">
+      <div class="vbar-name">${n}</div>
+      <div class="vbar-sum">${s.toLocaleString('ru')} ₽</div>
+      <div class="vbar"><div class="vbar-fill" style="width:${p}%"></div></div>
+      <div class="vbar-pct">${p}%</div>
+      <div class="vbar-wei">${w.toLocaleString('ru')} ₽</div>
+    </div>`);
+}
+
+function sendPrompt(t){
+  navigator.clipboard.writeText(t).then(()=>{
+    const m=document.getElementById('cmsg');
+    if(m){m.style.display='block';m.textContent='Скопировано: '+t.slice(0,60)+'…';setTimeout(()=>m.style.display='none',3500);}
+  });
+}
+
+let chartInst=null;
+function initChart(){
+  const ctx=document.getElementById('cashChart');
+  if(!ctx||!window.Chart)return;
+  if(chartInst)chartInst.destroy();
+  chartInst=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:['18.05','19.05','21.05','22.05','24.05','28.05','31.05'],
+      datasets:[
+        {label:'Остаток',data:[150000,158500,111000,108000,63000,51750,83750],borderColor:'#264F3A',backgroundColor:'rgba(38,79,58,0.10)',borderWidth:1.8,fill:true,tension:0.3,pointBackgroundColor:'#264F3A',pointBorderColor:'#F1E2B6',pointBorderWidth:1.5,pointRadius:4},
+        {label:'Мин. остаток',data:[120000,120000,120000,120000,120000,120000,120000],borderColor:'#7A1F1F',borderWidth:1.2,borderDash:[5,4],pointRadius:0,fill:false}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{ticks:{callback:v=>(v/1000).toFixed(0)+'к',font:{size:10,family:"'JetBrains Mono',monospace"},color:'#75593A'},grid:{color:'rgba(122,90,20,0.12)'}},
+        x:{ticks:{font:{size:10,family:"'JetBrains Mono',monospace"},color:'#75593A'},grid:{display:false}}
+      }
+    }
+  });
+}
+
+function getData(){return{buro:{income:150000,margin:121000,maria:48400,voronka:600000},apt:{gross:200000,operProfit:95000,flow:-5000,load:48},life:{income:45400,expenses:93000,min:120000},debts:{total:0}};}
+function exportCSV(){
+  const d=getData();
+  const rows=[['Раздел','Показатель','Значение'],['Гильдия','Приход',d.buro.income],['Гильдия','Маржа',d.buro.margin],['Гильдия','Доход Марии',d.buro.maria],['Гильдия','Воронка',d.buro.voronka],['Обители','Доход',d.apt.gross],['Обители','Прибыль',d.apt.operProfit],['Обители','Поток',d.apt.flow],['Обители','Загрузка',d.apt.load],['Очаг','Доходы',d.life.income],['Очаг','Расходы',d.life.expenses],['Очаг','Минимум',d.life.min],['Обеты','Остаток',d.debts.total]];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download='grimoire_may_2026.csv';a.click();
+}
+function exportJSON(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'}));
+  a.download='grimoire_may_2026.json';a.click();
+}
+function copyData(){
+  const d=getData();
+  const t=`ГРИМУАР МАРИИ · МАЙ 2026\nГИЛЬДИЯ: приход ${d.buro.income.toLocaleString('ru')} руб, маржа ${d.buro.margin.toLocaleString('ru')} руб, доход Марии ${d.buro.maria.toLocaleString('ru')} руб, воронка ${d.buro.voronka.toLocaleString('ru')} руб\nОБИТЕЛИ: доход ${d.apt.gross.toLocaleString('ru')} руб, поток ${d.apt.flow.toLocaleString('ru')} руб, загрузка ${d.apt.load}%\nОЧАГ: доходы ${d.life.income.toLocaleString('ru')} руб, расходы ${d.life.expenses.toLocaleString('ru')} руб, минимум ${d.life.min.toLocaleString('ru')} руб`;
+  navigator.clipboard.writeText(t).then(()=>{const m=document.getElementById('cmsg');m.style.display='block';m.textContent='Скопировано. Вставь в следующее послание.';setTimeout(()=>m.style.display='none',3000);});
+}
+
+setTimeout(updateSelects,150);
+
+/* ===== цветные индикаторы выпадающих списков ===== */
+const TONE_MAP={
+  // потоки
+  'Гильдия':'g','Бюро':'g',
+  'Обители':'n','Апарты':'n','Апартаменты':'n',
+  'Личное':'a',
+  'Обеты':'r','Долги':'r','Кредит':'r','Займ':'r',
+  'Иное':'m','Другое':'m','Общий поток':'m',
+  // статусы
+  'Скреплено':'g','Факт':'g',
+  'В пути':'a','Ожидается':'a',
+  'Замысел':'n','План':'n',
+  'Нерушимое':'r','Обязательный':'r',
+  // приоритеты
+  'Высокий':'a','Средний':'m','Низкий':'m','Новый':'a',
+  // типы помощи
+  'Кров (мес.)':'r','Жизнь (нед.)':'a','Учёба':'n','Разовое':'m',
+  // источники броней
+  'Суточно':'n','Броневик':'r','Островок':'a','Авито':'g','Яндекс Путешествия':'a','101 Отель':'m','Прямая бронь':'g',
+  // объекты обителей
+  'Троицкий':'n','Куйбышева':'n','Партнёрский':'a',
+  // категории личных расходов
+  'Поддержка Славы/кот':'a','Здоровье/красота':'a',
+  'Еда/быт':'m','Обучение/психолог':'n','Прочее':'m'
+};
+const TONE_CLASSES=['sel-g','sel-n','sel-a','sel-r','sel-m'];
+const OPT_CLASSES=['opt-g','opt-n','opt-a','opt-r','opt-m'];
+
+function colorizeSelect(s){
+  TONE_CLASSES.forEach(c=>s.classList.remove(c));
+  const t=TONE_MAP[s.value];
+  if(t)s.classList.add('sel-'+t);
+  [...s.options].forEach(o=>{
+    OPT_CLASSES.forEach(c=>o.classList.remove(c));
+    const tt=TONE_MAP[o.value||o.textContent];
+    if(tt)o.classList.add('opt-'+tt);
+  });
+}
+function colorizeAll(){
+  document.querySelectorAll('.tbl select').forEach(s=>{
+    colorizeSelect(s);
+    if(!s.dataset.colorBound){
+      s.addEventListener('change',()=>colorizeSelect(s));
+      s.dataset.colorBound='1';
+    }
+  });
+}
+setTimeout(colorizeAll,200);
+
+// перехватываем все add-функции, чтобы подкрашивать новые ряды
+['addCF','addAptInc','addApt','addUlya','addLife','addDebt','addProj'].forEach(fn=>{
+  const orig=window[fn];
+  if(typeof orig==='function'){
+    window[fn]=function(){const r=orig.apply(this,arguments);colorizeAll();return r;};
+  }
+});
+const _origUpd=window.updateSelects;
+window.updateSelects=function(){_origUpd&&_origUpd();colorizeAll();};
+
+/* ===== график года ===== */
+let yearChart=null;
+function initYearChart(){
+  const ctx=document.getElementById('yearChart');
+  if(!ctx||!window.Chart)return;
+  if(yearChart)yearChart.destroy();
+  const labels=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+  const data=[38,28.8,66,59.2,45.4,88,105,118,114.4,120,126.6,144];
+  const colors=data.map((_,i)=>i<=3?'rgba(38,79,58,0.78)':(i===4?'rgba(192,150,53,0.88)':'rgba(27,43,78,0.45)'));
+  const borders=data.map((_,i)=>i<=3?'#1B3A2B':(i===4?'#7A5A14':'#1B2B4E'));
+  yearChart=new Chart(ctx,{
+    type:'bar',
+    data:{labels,datasets:[
+      {label:'Доход Марии, тыс. ₽',data,backgroundColor:colors,borderColor:borders,borderWidth:1.2,borderRadius:2,barPercentage:0.78,categoryPercentage:0.85},
+      {type:'line',label:'Минимум 120к',data:Array(12).fill(120),borderColor:'#7A1F1F',borderWidth:1.2,borderDash:[5,4],pointRadius:0,fill:false}
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'к ₽'}}},
+      scales:{
+        y:{beginAtZero:true,ticks:{callback:v=>v+'к',font:{size:10,family:"'JetBrains Mono',monospace"},color:'#75593A'},grid:{color:'rgba(122,90,20,0.10)'}},
+        x:{ticks:{font:{size:11,family:"'IM Fell English SC',serif"},color:'#75593A'},grid:{display:false}}
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>

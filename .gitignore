@@ -1,0 +1,40 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build/Deploy
+dist/
+build/
+*.log
+
+# Temp
+*.tmp
+.cache/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Git
+.git/
+.gitmodules
+
+# IDE Settings
+*.iml
+.classpath
+.project
+.settings/

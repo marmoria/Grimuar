@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гримуар Марии — Финансовый Альманах</title>
+    <meta name="description" content="Интерактивное веб-приложение для управления личными финансами с волшебной эстетикой">
+    <meta name="theme-color" content="#1B3A2B">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background: linear-gradient(135deg, #EFE3C2 0%, #D6BF82 100%);
+            color: #2A1E10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255, 248, 225, 0.95);
+            padding: 60px 40px;
+            border-radius: 8px;
+            box-shadow: 0 25px 60px -25px rgba(43, 30, 18, 0.45);
+            border: 1px solid rgba(122, 90, 20, 0.3);
+        }
+
+        .crest {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: radial-gradient(circle at 35% 30%, #B4111A, #7A1F1F 60%, #4A0F0F 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #F1E2B6;
+            box-shadow: 0 0 0 3px rgba(192, 150, 53, 0.35), 0 0 0 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-family: 'IM Fell English SC', Georgia, serif;
+            font-size: 36px;
+            font-weight: 400;
+            color: #2A1E10;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'IM Fell English', Georgia, serif;
+            font-style: italic;
+            font-size: 14px;
+            color: #75593A;
+            margin-bottom: 40px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #3D2D18;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        a {
+            padding: 14px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #264F3A 0%, #1B3A2B 100%);
+            color: #F1E2B6;
+            border-color: #1B3A2B;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(180deg, #2E5C44 0%, #234433 100%);
+            box-shadow: 0 6px 20px rgba(27, 58, 43, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 248, 225, 0.5);
+            color: #1B3A2B;
+            border-color: rgba(122, 90, 20, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(241, 226, 182, 0.5);
+            box-shadow: 0 6px 20px rgba(122, 90, 20, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            background: rgba(217, 229, 213, 0.4);
+            border: 1px solid rgba(38, 79, 58, 0.3);
+            border-left: 3px solid #3E7A57;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 30px;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .features h3 {
+            font-family: 'IM Fell English SC', Georgia, serif;
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #1B3A2B;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-list li {
+            padding: 4px 0;
+            color: #264F3A;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            font-weight: bold;
+            color: #3E7A57;
+            margin-right: 8px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(122, 90, 20, 0.2);
+            font-size: 11px;
+            color: #75593A;
+        }
+
+        .emoji {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="crest">M</div>
+
+        <h1>Гримуар Марии</h1>
+        <div class="subtitle">✧ Финансовый альманах в духе волшебства ✧</div>
+
+        <p>
+            Интерактивное приложение для управления личными финансами.<br>
+            Все формулы считают в реальном времени, данные сохраняются в браузер.
+        </p>
+
+        <div class="buttons">
+            <a href="project/Гримуар Марии.html" class="btn-primary">🌟 Открыть приложение</a>
+            <a href="https://github.com/marmoria/grimoire-mariya" class="btn-secondary" target="_blank">📖 Исходный код на GitHub</a>
+        </div>
+
+        <div class="features">
+            <h3>✨ Возможности:</h3>
+            <ul class="feature-list">
+                <li>Автоматические расчёты формул</li>
+                <li>Сохранение данных в браузер (localStorage)</li>
+                <li>8 разделов для управления финансами</li>
+                <li>Экспорт в CSV, JSON, PDF</li>
+                <li>Красивый дизайн в стиле волшебства</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p><strong>Дисциплина — это магия, которая всегда срабатывает.</strong></p>
+            <p>
+                <a href="README.md" style="color: #75593A; text-decoration: underline;">Документация</a> •
+                <a href="GITHUB_SETUP.md" style="color: #75593A; text-decoration: underline;">Deploy Guide</a> •
+                <a href="CONTRIBUTING.md" style="color: #75593A; text-decoration: underline;">Contribute</a>
+            </p>
+            <p>MIT License © 2026 Гримуар Марии</p>
+        </footer>
+    </div>
+</body>
+</html>

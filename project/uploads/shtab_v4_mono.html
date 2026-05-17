@@ -1,0 +1,518 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#F0EDE6;--bg2:#E6E2D8;--bg3:#D8D4C8;
+--ink:#141210;--muted:#6A6458;--faint:#A09888;
+--green:#1B3828;--green2:#254E38;--green3:#3A6E52;--greenl:#E2EDE6;
+--red:#641818;--red2:#822020;--redl:#EEE2E2;
+--navy:#0E1C38;--navy2:#182A4E;--navyl:#E2E8F0;
+--gold:#7A5C10;--gold2:#A87C1A;--gold3:#C8A030;--goldl:#F8F0D0;
+--border:rgba(122,92,16,0.22);--border2:rgba(122,92,16,0.4);
+--mono:'JetBrains Mono','Courier New',Courier,monospace;
+}
+body{font-family:var(--mono);background:var(--bg);color:var(--ink);font-size:12px;line-height:1.55}
+
+.app{border:1px solid var(--border2);border-radius:3px;overflow:hidden}
+
+.hdr{background:var(--green);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold3)}
+.hdr-l{display:flex;align-items:center;gap:12px}
+.hdr-crest{width:32px;height:32px;border:1px solid var(--gold3);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--gold3);font-size:15px;font-weight:700;flex-shrink:0}
+.hdr-title{color:#E0CC90;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hdr-sub{font-size:10px;color:rgba(180,160,100,0.6);margin-top:2px;letter-spacing:0.5px}
+.hdr-badge{border:1px solid var(--gold3);border-radius:2px;padding:3px 10px;font-size:11px;color:var(--gold3);letter-spacing:0.5px}
+
+.nav{background:var(--green2);display:flex;overflow-x:auto;border-bottom:1px solid rgba(122,92,16,0.3)}
+.nb{padding:9px 14px;font-size:11px;font-family:var(--mono);color:rgba(220,195,120,0.5);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;letter-spacing:0.5px;text-transform:uppercase;font-weight:500}
+.nb:hover{color:rgba(220,195,120,0.85)}
+.nb.on{color:var(--gold3);border-bottom-color:var(--gold3)}
+
+.main{padding:16px;background:var(--bg)}
+.sec{display:none}.sec.on{display:block}
+
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold2);border-radius:2px;padding:10px 12px}
+.kpi-l{font-size:10px;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px}
+.kpi-v{font-size:18px;font-weight:700;line-height:1}
+.kpi-v.pos{color:var(--green3)}
+.kpi-v.neg{color:var(--red2)}
+.kpi-v.warn{color:var(--gold)}
+.kpi-v.navy{color:var(--navy2)}
+.kpi-s{font-size:10px;color:var(--faint);margin-top:3px}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:14px;margin-bottom:10px}
+.card.ga{border-left:3px solid var(--green3)}
+.card.ra{border-left:3px solid var(--red2)}
+.card.na{border-left:3px solid var(--navy2)}
+.card.aa{border-left:3px solid var(--gold2)}
+.ct{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ct::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(122,92,16,0.07)}
+.row:last-child{border-bottom:none}
+.rl{font-size:11px;color:var(--muted)}
+.rv{font-size:12px;font-weight:700}
+
+.pill{display:inline-block;padding:1px 7px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:0.3px}
+.pill.g{background:var(--greenl);color:var(--green2)}
+.pill.r{background:var(--redl);color:var(--red2)}
+.pill.n{background:var(--navyl);color:var(--navy2)}
+.pill.a{background:var(--goldl);color:var(--gold)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.qbar{height:5px;background:rgba(122,92,16,0.15);border-radius:1px;overflow:hidden;margin-top:6px}
+.qfill{height:100%;border-radius:1px}
+
+.proto{background:var(--redl);border:1px solid rgba(100,24,24,0.2);border-left:3px solid var(--red2);border-radius:2px;padding:12px}
+.pstep{display:flex;gap:8px;padding:4px 0;font-size:11px;color:var(--ink2)}
+.pnum{background:var(--red2);color:#fff;border-radius:1px;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+.info{background:var(--goldl);border:1px solid var(--border);border-left:3px solid var(--gold2);border-radius:2px;padding:10px 14px;margin-bottom:10px;font-size:11px;color:var(--ink2);line-height:1.65}
+.info-l{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700;margin-bottom:4px}
+
+.sub-tabs{display:flex;gap:0;margin-bottom:12px;border:1px solid var(--border);border-radius:2px;overflow:hidden;width:fit-content}
+.st{padding:6px 14px;font-size:10px;font-family:var(--mono);color:var(--muted);background:none;border:none;border-right:1px solid var(--border);cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;font-weight:500}
+.st:last-child{border-right:none}
+.st.on{background:var(--green);color:var(--gold3)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{text-align:left;padding:6px 8px;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:700}
+.tbl td{padding:5px 8px;border-bottom:1px solid rgba(122,92,16,0.06);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(122,92,16,0.04)}
+.tbl input,.tbl select{background:transparent;border:none;font-family:var(--mono);font-size:11px;color:var(--ink);width:100%;outline:none;padding:0}
+.tbl input:focus,.tbl select:focus{background:rgba(122,92,16,0.08);border-radius:2px;padding:1px 4px}
+
+.add-btn{display:flex;align-items:center;gap:6px;background:none;border:1px dashed var(--border2);border-radius:2px;padding:6px 12px;font-size:11px;color:var(--gold);cursor:pointer;font-family:var(--mono);width:100%;justify-content:center;margin-top:8px;text-transform:uppercase;letter-spacing:0.5px}
+.add-btn:hover{background:var(--goldl)}
+
+.vbar-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(122,92,16,0.07)}
+.vbar-item:last-child{border-bottom:none}
+.vbar{flex:1;height:4px;background:rgba(122,92,16,0.15);border-radius:1px;overflow:hidden}
+.vbar-fill{height:100%;background:var(--gold2)}
+
+.exp-btn{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:2px;font-size:11px;cursor:pointer;font-family:var(--mono);border:1px solid var(--border2);background:var(--bg2);color:var(--ink);width:100%;margin-bottom:6px;text-align:left;text-transform:uppercase;letter-spacing:0.4px}
+.exp-btn:hover{background:var(--goldl)}
+.exp-btn.prim{background:var(--green);color:var(--gold3);border-color:var(--green2)}
+.exp-btn.prim:hover{background:var(--green2)}
+
+.stage-editor{background:var(--bg3);border:1px solid var(--border);border-radius:2px;padding:12px;margin-top:8px}
+.stage-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.stag{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:2px 8px;font-size:10px}
+.stag button{background:none;border:none;cursor:pointer;color:var(--red2);font-size:13px;line-height:1;padding:0 0 0 2px}
+.sadd{display:flex;gap:6px;align-items:center}
+.sadd input{border:1px solid var(--border);border-radius:2px;padding:4px 8px;font-size:11px;font-family:var(--mono);background:var(--bg2);color:var(--ink);outline:none;flex:1}
+.sadd button{padding:4px 10px;background:var(--green);color:var(--gold3);border:none;border-radius:2px;font-size:10px;font-family:var(--mono);cursor:pointer;letter-spacing:0.5px;text-transform:uppercase}
+
+.chart-wrap{position:relative;height:180px;width:100%}
+
+@media(max-width:500px){.two{grid-template-columns:1fr}}
+</style>
+
+<h2 style="position:absolute;left:-9999px">Финансовый штаб Марии 2026</h2>
+
+<div class="app">
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hdr-crest">M</div>
+    <div>
+      <div class="hdr-title">Финансовый штаб Марии</div>
+      <div class="hdr-sub">2026 · личная система</div>
+    </div>
+  </div>
+  <div class="hdr-badge">■ Осторожность</div>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="nav('hub',this)">Штаб</button>
+  <button class="nb" onclick="nav('cf',this)">Деньги</button>
+  <button class="nb" onclick="nav('buro',this)">Бюро</button>
+  <button class="nb" onclick="nav('apt',this)">Апарты</button>
+  <button class="nb" onclick="nav('life',this)">Жизнь</button>
+  <button class="nb" onclick="nav('debts',this)">Долги</button>
+  <button class="nb" onclick="nav('export',this)">Анализ</button>
+</div>
+
+<div class="main">
+
+<!-- HUB -->
+<div class="sec on" id="s-hub">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Деньги сейчас</div><div class="kpi-v warn">0 ₽</div><div class="kpi-s">заполни счета</div></div>
+    <div class="kpi"><div class="kpi-l">Прогноз конца мес.</div><div class="kpi-v pos">+35 000 ₽</div><div class="kpi-s">после обязательных</div></div>
+    <div class="kpi"><div class="kpi-l">Доход из Бюро</div><div class="kpi-v navy">48 400 ₽</div><div class="kpi-s">факт май</div></div>
+    <div class="kpi"><div class="kpi-l">Свободные деньги</div><div class="kpi-v neg">−167 600 ₽</div><div class="kpi-s">vs минимум 120к</div></div>
+  </div>
+  <div class="two">
+    <div>
+      <div class="card ga">
+        <div class="ct">Бюро · май</div>
+        <div class="row"><span class="rl">Приход факт</span><span class="rv">150 000 ₽</span></div>
+        <div class="row"><span class="rl">Маржа</span><span class="rv">121 000 ₽</span></div>
+        <div class="row"><span class="rl">Воронка (взв.)</span><span class="rv" style="color:var(--gold)">600 000 ₽</span></div>
+        <div class="row"><span class="rl">Потенциал</span><span class="rv">900 000 ₽</span></div>
+      </div>
+      <div class="card na">
+        <div class="ct">Апарты</div>
+        <div class="row"><span class="rl">Валовый доход</span><span class="rv">200 000 ₽</span></div>
+        <div class="row"><span class="rl">Oper. прибыль</span><span class="rv">95 000 ₽</span></div>
+        <div class="row"><span class="rl">Мой поток</span><span class="rv neg">−5 000 ₽</span></div>
+        <div class="row"><span class="rl">Загрузка</span><span class="rv warn">48%</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card aa">
+        <div class="ct">Личная свобода</div>
+        <div class="row"><span class="rl">Доходы личные</span><span class="rv pos">45 400 ₽</span></div>
+        <div class="row"><span class="rl">Расходы личные</span><span class="rv neg">93 000 ₽</span></div>
+        <div class="row"><span class="rl">Минимум Марии</span><span class="rv" style="color:var(--gold)">120 000 ₽</span></div>
+        <div class="qbar"><div class="qfill" style="width:38%;background:var(--red2)"></div></div>
+        <div style="font-size:10px;color:var(--faint);margin-top:4px">38% от минимума покрыто</div>
+      </div>
+      <div class="proto" style="margin-top:10px">
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--red2);font-weight:700;margin-bottom:8px">Протокол антикризис</div>
+        <div class="pstep"><div class="pnum">I</div><span>Проверить ближайшие обязательные платежи</span></div>
+        <div class="pstep"><div class="pnum">II</div><span>Ускорить оплаты / выставить счета</span></div>
+        <div class="pstep"><div class="pnum">III</div><span>Перенести необязательные расходы</span></div>
+        <div class="pstep"><div class="pnum">IV</div><span>Не ругать себя. Действовать по системе.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASHFLOW -->
+<div class="sec" id="s-cf">
+  <div class="info"><div class="info-l">Принцип</div>Каждый приход и расход — отдельной строкой с датой. Переводы за бронирования — по факту. Островок — раз в месяц отдельной строкой.</div>
+  <div class="card ga">
+    <div class="ct">Календарь денег — май 2026</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th style="width:55px">Дата</th><th style="width:75px">Поток</th><th>Описание</th><th style="width:85px">Приход ₽</th><th style="width:85px">Расход ₽</th><th style="width:75px">Статус</th><th style="width:80px">Приоритет</th></tr></thead>
+      <tbody id="cf-body">
+        <tr><td><input type="text" value="18.05"/></td><td><select><option>Бюро</option><option>Апарты</option><option>Личное</option><option>Долги</option><option>Другое</option></select></td><td><input type="text" value="Аванс Ольгино"/></td><td><input type="number" value="150000" style="color:var(--green3)"/></td><td><input type="number"/></td><td><select><option>Ожидается</option><option>Факт</option><option>План</option></select></td><td><select><option>Высокий</option><option>Обязательный</option><option>Средний</option></select></td></tr>
+        <tr><td><input type="text" value="19.05"/></td><td><select><option>Апарты</option><option>Бюро</option><option>Личное</option></select></td><td><input type="text" value="Бронь Троицкий (Booking)"/></td><td><input type="number" value="8500" style="color:var(--green3)"/></td><td><input type="number"/></td><td><select><option>Ожидается</option><option>Факт</option></select></td><td><select><option>Средний</option><option>Высокий</option></select></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Личное</option><option>Бюро</option><option>Апарты</option></select></td><td><input type="text" value="Уля — аренда (1 раз/мес)"/></td><td><input type="number"/></td><td><input type="number" value="25000" style="color:var(--red2)"/></td><td><select><option>Обязательный</option><option>План</option></select></td><td><select><option>Обязательный</option><option>Высокий</option></select></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Личное</option><option>Бюро</option></select></td><td><input type="text" value="Уля — жизнь (нед. 1)"/></td><td><input type="number"/></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><select><option>Обязательный</option><option>План</option></select></td><td><select><option>Обязательный</option></select></td></tr>
+        <tr><td><input type="text" value="24.05"/></td><td><select><option>Долги</option><option>Личное</option><option>Бюро</option></select></td><td><input type="text" value="Банк — кредит"/></td><td><input type="number"/></td><td><input type="number" value="45000" style="color:var(--red2)"/></td><td><select><option>Обязательный</option><option>План</option></select></td><td><select><option>Обязательный</option></select></td></tr>
+        <tr><td><input type="text" value="28.05"/></td><td><select><option>Личное</option><option>Бюро</option></select></td><td><input type="text" value="Уля — жизнь (нед. 2)"/></td><td><input type="number"/></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><select><option>Обязательный</option><option>План</option></select></td><td><select><option>Обязательный</option></select></td></tr>
+        <tr><td><input type="text" value="31.05"/></td><td><select><option>Апарты</option><option>Бюро</option><option>Личное</option></select></td><td><input type="text" value="Островок — выплата за месяц"/></td><td><input type="number" value="32000" style="color:var(--green3)"/></td><td><input type="number"/></td><td><select><option>Ожидается</option><option>Факт</option></select></td><td><select><option>Высокий</option><option>Средний</option></select></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addCF()"><i class="ti ti-plus" aria-hidden="true"></i> + добавить строку</button>
+  </div>
+  <div class="card na">
+    <div class="ct">Прогноз остатка по дням</div>
+    <div class="chart-wrap"><canvas id="cashChart" role="img" aria-label="Прогноз кассового остатка мая 2026">График кассового потока</canvas></div>
+  </div>
+</div>
+
+<!-- БЮРО -->
+<div class="sec" id="s-buro">
+  <div class="sub-tabs">
+    <button class="st on" onclick="subTab('buro','proj',this)">Проекты</button>
+    <button class="st" onclick="subTab('buro','sales',this)">Воронка</button>
+    <button class="st" onclick="subTab('buro','settings',this)">Справочники</button>
+  </div>
+  <div id="buro-proj">
+    <div class="kgrid">
+      <div class="kpi"><div class="kpi-l">Приход факт</div><div class="kpi-v pos">150 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Маржа</div><div class="kpi-v pos">121 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Налог 6%</div><div class="kpi-v warn">9 000 ₽</div></div>
+      <div class="kpi"><div class="kpi-l">Доход Марии</div><div class="kpi-v navy">48 400 ₽</div></div>
+    </div>
+    <div class="card ga">
+      <div class="ct">Проекты · май 2026</div>
+      <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Объект</th><th style="width:120px">Этап</th><th style="width:90px">Приход ₽</th><th style="width:85px">Прям.расх.</th><th style="width:80px">Маржа</th><th style="width:75px">Д.Марии</th><th style="width:75px">Статус</th><th>Комментарий</th></tr></thead>
+        <tbody id="buro-body">
+          <tr><td><input type="text" value="Ольгино"/></td><td><select id="ss1"></select></td><td><input type="number" value="150000" onchange="calcRow(this)"/></td><td><input type="number" value="20000" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--green3);font-weight:700">121 000</td><td class="dc" style="color:var(--navy2);font-weight:700">48 400</td><td><span class="pill g">Факт</span></td><td><input type="text" value="Аванс. Следующий — 30.05"/></td></tr>
+          <tr><td><input type="text" value="Покер-клуб"/></td><td><select id="ss2"></select></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--muted)">—</td><td class="dc" style="color:var(--muted)">—</td><td><span class="pill a">Ожидается</span></td><td><input type="text" value="КП отправлено"/></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <button class="add-btn" onclick="addProj()">+ добавить проект</button>
+    </div>
+  </div>
+  <div id="buro-sales" style="display:none">
+    <div class="info"><div class="info-l">Воронка</div>600 000 ₽ взвешенный прогноз. Обновляй каждую неделю.</div>
+    <div class="card ga">
+      <div class="ct">Воронка будущих денег</div>
+      <div id="vlist">
+        <div class="vbar-item"><div style="flex:0 0 110px;font-size:11px;font-weight:700">Покер-клуб</div><div style="flex:0 0 75px;font-size:11px;color:var(--muted)">600 000 ₽</div><div class="vbar"><div class="vbar-fill" style="width:60%"></div></div><div style="flex:0 0 28px;font-size:10px;color:var(--gold);font-weight:700">60%</div><div style="flex:0 0 80px;font-size:11px;color:var(--green3);font-weight:700;text-align:right">360 000 ₽</div></div>
+        <div class="vbar-item"><div style="flex:0 0 110px;font-size:11px;font-weight:700">Ольгино</div><div style="flex:0 0 75px;font-size:11px;color:var(--muted)">300 000 ₽</div><div class="vbar"><div class="vbar-fill" style="width:80%"></div></div><div style="flex:0 0 28px;font-size:10px;color:var(--gold);font-weight:700">80%</div><div style="flex:0 0 80px;font-size:11px;color:var(--green3);font-weight:700;text-align:right">240 000 ₽</div></div>
+      </div>
+      <button class="add-btn" onclick="addVoronka()">+ добавить сделку</button>
+    </div>
+  </div>
+  <div id="buro-settings" style="display:none">
+    <div class="card aa">
+      <div class="ct">Этапы проекта — редактор</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Добавляй свои этапы — появятся в списках всех проектов</div>
+      <div class="stage-editor">
+        <div class="stage-list" id="stage-list"></div>
+        <div class="sadd"><input type="text" id="si" placeholder="Новый этап..."/><button onclick="addStage()">+ Добавить</button></div>
+      </div>
+    </div>
+    <div class="card na" style="margin-top:10px">
+      <div class="ct">Типы дохода — редактор</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Бюро, Сайты, Музыка, Консультации — и всё что ещё придумаешь</div>
+      <div class="stage-editor">
+        <div class="stage-list" id="itype-list"></div>
+        <div class="sadd"><input type="text" id="iti" placeholder="Новый тип..."/><button onclick="addIType()">+ Добавить</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- АПАРТЫ -->
+<div class="sec" id="s-apt">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Валовый доход</div><div class="kpi-v pos">200 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Oper. прибыль</div><div class="kpi-v pos">95 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Мой поток</div><div class="kpi-v neg">−5 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Загрузка</div><div class="kpi-v warn">48%</div><div class="qbar"><div class="qfill" style="width:48%;background:var(--gold2)"></div></div></div>
+  </div>
+  <div class="card na">
+    <div class="ct">Объекты · май 2026</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Объект</th><th style="width:48px">Ночей</th><th style="width:48px">Дост.</th><th style="width:52px">Загруз.</th><th style="width:82px">Доход ₽</th><th style="width:72px">Комисс.</th><th style="width:72px">Опер.расх.</th><th style="width:72px">Прибыль</th><th style="width:72px">Кредит</th><th style="width:72px">Поток ₽</th></tr></thead>
+      <tbody id="apt-body">
+        <tr><td><input type="text" value="Троицкий"/></td><td><input type="number" value="18" onchange="calcApt(this)"/></td><td><input type="number" value="31" onchange="calcApt(this)"/></td><td class="al" style="color:var(--gold)">58%</td><td><input type="number" value="120000" onchange="calcApt(this)"/></td><td><input type="number" value="36000" onchange="calcApt(this)"/></td><td><input type="number" value="25000" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--green3);font-weight:700">59 000</td><td><input type="number" value="40000" onchange="calcApt(this)"/></td><td class="af" style="color:var(--red2);font-weight:700">−1 000</td></tr>
+        <tr><td><input type="text" value="Куйбышева"/></td><td><input type="number" value="12" onchange="calcApt(this)"/></td><td><input type="number" value="31" onchange="calcApt(this)"/></td><td class="al" style="color:var(--red2)">39%</td><td><input type="number" value="80000" onchange="calcApt(this)"/></td><td><input type="number" value="24000" onchange="calcApt(this)"/></td><td><input type="number" value="20000" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--green3);font-weight:700">36 000</td><td><input type="number" value="30000" onchange="calcApt(this)"/></td><td class="af" style="color:var(--red2);font-weight:700">−4 000</td></tr>
+        <tr><td><input type="text" value="Партнёрский 1"/></td><td><input type="number"/></td><td><input type="number"/></td><td class="al" style="color:var(--muted)">—</td><td><input type="number"/></td><td>—</td><td>—</td><td class="ap" style="color:var(--muted)">—</td><td>—</td><td class="af" style="color:var(--green3);font-weight:700">+2 000</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addApt()">+ добавить объект</button>
+  </div>
+  <div class="card aa">
+    <div class="ct">Поступления от броней — май</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Каждая бронь — отдельная строка. Островок — раз в месяц итогом.</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th style="width:55px">Дата</th><th>Объект</th><th style="width:110px">Источник</th><th style="width:85px">Сумма ₽</th><th style="width:75px">Статус</th><th>Примечание</th></tr></thead>
+      <tbody id="apt-inc">
+        <tr><td><input type="text" value="03.05"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Booking.com</option><option>Airbnb</option><option>Островок</option><option>Авито</option><option>Прямая бронь</option></select></td><td><input type="number" value="12000" style="color:var(--green3)"/></td><td><select><option>Факт</option><option>Ожидается</option></select></td><td><input type="text" value="3–6 мая"/></td></tr>
+        <tr><td><input type="text" value="08.05"/></td><td><select><option>Куйбышева</option><option>Троицкий</option><option>Партнёрский</option></select></td><td><select><option>Airbnb</option><option>Booking.com</option><option>Островок</option><option>Прямая бронь</option></select></td><td><input type="number" value="9500" style="color:var(--green3)"/></td><td><select><option>Факт</option><option>Ожидается</option></select></td><td><input type="text" value="8–10 мая"/></td></tr>
+        <tr><td><input type="text" value="31.05"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Островок</option><option>Booking.com</option><option>Airbnb</option></select></td><td><input type="number" value="32000" style="color:var(--green3)"/></td><td><select><option>Ожидается</option><option>Факт</option></select></td><td><input type="text" value="Итог за май"/></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addAptInc()">+ добавить поступление</button>
+  </div>
+</div>
+
+<!-- ЖИЗНЬ -->
+<div class="sec" id="s-life">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Доходы личные</div><div class="kpi-v pos">45 400 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Расходы личные</div><div class="kpi-v neg">93 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Минимум Марии</div><div class="kpi-v warn">120 000 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Дефицит</div><div class="kpi-v neg">−167 600 ₽</div></div>
+  </div>
+  <div class="card ra">
+    <div class="ct">Поддержка Ули — расписание</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Аренда — раз в месяц. На жизнь — раз в неделю (~11 250 ₽ × 4). Итого ≈ 70 000 ₽/мес.</div>
+    <table class="tbl">
+      <thead><tr><th style="width:55px">Дата</th><th style="width:120px">Тип</th><th style="width:90px">Сумма ₽</th><th style="width:75px">Статус</th><th>Примечание</th></tr></thead>
+      <tbody id="ulya-body">
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Аренда (мес.)</option><option>Жизнь (нед.)</option><option>Учёба</option><option>Разовое</option></select></td><td><input type="number" value="25000" style="color:var(--red2)"/></td><td><span class="pill r">Обязательный</span></td><td><input type="text" value="Аренда май"/></td></tr>
+        <tr><td><input type="text" value="21.05"/></td><td><select><option>Жизнь (нед.)</option><option>Аренда (мес.)</option><option>Учёба</option></select></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><span class="pill r">Обязательный</span></td><td><input type="text" value="Неделя 1"/></td></tr>
+        <tr><td><input type="text" value="28.05"/></td><td><select><option>Жизнь (нед.)</option><option>Аренда (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td><td><input type="text" value="Неделя 2"/></td></tr>
+        <tr><td><input type="text" value="04.06"/></td><td><select><option>Жизнь (нед.)</option><option>Аренда (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td><td><input type="text" value="Неделя 3 (июнь)"/></td></tr>
+        <tr><td><input type="text" value="11.06"/></td><td><select><option>Жизнь (нед.)</option><option>Аренда (мес.)</option></select></td><td><input type="number" value="11250" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td><td><input type="text" value="Неделя 4 (июнь)"/></td></tr>
+      </tbody>
+    </table>
+    <button class="add-btn" onclick="addUlya()">+ добавить платёж Уле</button>
+  </div>
+  <div class="card aa">
+    <div class="ct">Личные расходы · май 2026</div>
+    <table class="tbl">
+      <thead><tr><th style="width:55px">Дата</th><th style="width:140px">Категория</th><th>Описание</th><th style="width:85px">Расход ₽</th><th style="width:75px">Статус</th></tr></thead>
+      <tbody id="life-body">
+        <tr><td><input type="text" value="22.05"/></td><td><select><option>Поддержка Славы/кот</option><option>Здоровье/красота</option><option>Еда/быт</option><option>Обучение/психолог</option><option>Прочее</option></select></td><td><input type="text" value="Кот"/></td><td><input type="number" value="3000" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td></tr>
+        <tr><td><input type="text" value="26.05"/></td><td><select><option>Здоровье/красота</option><option>Поддержка Славы/кот</option><option>Еда/быт</option><option>Обучение/психолог</option></select></td><td><input type="text" value="Восстановление, красота"/></td><td><input type="number" value="20000" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td></tr>
+      </tbody>
+    </table>
+    <button class="add-btn" onclick="addLife()">+ добавить расход</button>
+  </div>
+  <div class="info" style="background:var(--greenl);border-color:rgba(58,110,82,0.3);border-left-color:var(--green3)"><div class="info-l" style="color:var(--green3)">Психология денег</div>Личный минимум — это не хотелка. Это топливо системы. Без него всё остальное не работает.</div>
+</div>
+
+<!-- ДОЛГИ -->
+<div class="sec" id="s-debts">
+  <div class="kgrid">
+    <div class="kpi"><div class="kpi-l">Общий остаток</div><div class="kpi-v warn">0 ₽</div><div class="kpi-s">внеси фактические суммы</div></div>
+    <div class="kpi"><div class="kpi-l">Платежи/мес</div><div class="kpi-v">0 ₽</div></div>
+    <div class="kpi"><div class="kpi-l">Ближайший</div><div class="kpi-v">0 ₽</div></div>
+  </div>
+  <div class="card ra">
+    <div class="ct">Долги и обязательства</div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th>Кредитор</th><th style="width:80px">Тип</th><th style="width:82px">Остаток ₽</th><th style="width:76px">Платёж/мес</th><th style="width:44px">День</th><th style="width:55px">Ставка</th><th>Источник</th><th style="width:80px">Приоритет</th></tr></thead>
+      <tbody id="debt-body">
+        <tr><td><input type="text" value="Миша / Апарт."/></td><td><select><option>Апартаменты</option><option>Кредит</option><option>Займ</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" value="15" style="width:35px"/></td><td><input type="number" value="0" style="width:44px"/></td><td><select><option>Апартаменты</option><option>Бюро</option><option>Личное</option></select></td><td><span class="pill a">Высокий</span></td></tr>
+        <tr><td><input type="text" value="Банк / кредит"/></td><td><select><option>Кредит</option><option>Займ</option><option>Апартаменты</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" value="10" style="width:35px"/></td><td><input type="number" value="0" style="width:44px"/></td><td><select><option>Общий поток</option><option>Бюро</option></select></td><td><span class="pill r">Обязательный</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <button class="add-btn" onclick="addDebt()">+ добавить долг</button>
+  </div>
+  <div class="info" style="background:var(--greenl);border-color:rgba(58,110,82,0.3);border-left-color:var(--green3)"><div class="info-l" style="color:var(--green3)">Важно помнить</div>Долги — это проект с датой завершения, а не приговор.</div>
+</div>
+
+<!-- АНАЛИЗ -->
+<div class="sec" id="s-export">
+  <div class="card aa">
+    <div class="ct">Экспорт данных</div>
+    <button class="exp-btn prim" onclick="exportCSV()"><i class="ti ti-file-text" aria-hidden="true"></i> Скачать CSV</button>
+    <button class="exp-btn" onclick="exportJSON()"><i class="ti ti-code" aria-hidden="true"></i> Скачать JSON</button>
+    <button class="exp-btn" onclick="copyData()"><i class="ti ti-copy" aria-hidden="true"></i> Скопировать для анализа</button>
+    <div id="cmsg" style="margin-top:6px;font-size:11px;color:var(--green3);display:none">Скопировано. Вставь в следующее сообщение.</div>
+  </div>
+  <div class="card ga">
+    <div class="ct">Быстрый анализ — отправить мне</div>
+    <button class="exp-btn" onclick="sendPrompt('Проанализируй мой финансовый штаб за май 2026. Бюро: приход 150к, маржа 121к, доход Марии 48.4к, воронка взвешенная 600к. Апарты: доход 200к, поток -5к, загрузка 48%. Личные: расходы 93к, доходы 45.4к, минимум 120к. Что делать прямо сейчас для выхода в плюс? Дай конкретный план на 2 недели. ↗')">Анализ текущей ситуации ↗</button>
+    <button class="exp-btn" onclick="sendPrompt('Составь план выхода на личный минимум 120 000 руб в месяц. Сейчас покрываю 45 400 руб. Бюро, апарты, сайты, музыка — все источники. Что в первую очередь? ↗')">Путь к минимуму 120к ↗</button>
+    <button class="exp-btn" onclick="sendPrompt('Апарты: Троицкий загрузка 58%, поток -1к. Куйбышева загрузка 39%, поток -4к. Оба в минусе. Разбери детально — где теряем, что улучшить по загрузке и ценообразованию? ↗')">Разбор апартаментов ↗</button>
+    <button class="exp-btn" onclick="sendPrompt('У меня несколько источников дохода: дизайн-бюро, апартаменты, сайты, пишу песни. Как структурировать учёт и расставить приоритеты для максимального роста? ↗')">Стратегия по источникам ↗</button>
+  </div>
+  <div class="card na">
+    <div class="ct">Настройки системы</div>
+    <div class="row"><span class="rl">Налог Бюро</span><span><input type="number" value="6" style="width:40px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> %</span></div>
+    <div class="row"><span class="rl">Доля Ильи</span><span><input type="number" value="30" style="width:40px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> %</span></div>
+    <div class="row"><span class="rl">Доля Марии</span><span><input type="number" value="40" style="width:40px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> %</span></div>
+    <div class="row"><span class="rl">Комиссия Виктории</span><span><input type="number" value="30" style="width:40px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> %</span></div>
+    <div class="row"><span class="rl">Минимум Марии</span><span><input type="number" value="120000" style="width:80px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> ₽</span></div>
+    <div class="row"><span class="rl">Норма месяца</span><span><input type="number" value="250000" style="width:80px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> ₽</span></div>
+    <div class="row"><span class="rl">Цель / рост</span><span><input type="number" value="600000" style="width:80px;border:1px solid var(--border);border-radius:2px;padding:2px 6px;font-family:var(--mono);text-align:right"/> ₽</span></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let stages=['КП','Аванс','Замеры','Концепция','Согласование','Проектирование','Авт. надзор','Сдача','Доработки','На паузе','Закрыто'];
+let itypes=['Дизайн-Бюро','Апартаменты','Сайты','Музыка / Песни','Консультации','Другое'];
+
+function nav(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='cf') setTimeout(initChart,100);
+  if(id==='buro') setTimeout(renderStages,50);
+}
+
+function subTab(sec,tab,btn){
+  ['proj','sales','settings'].forEach(t=>{const el=document.getElementById(sec+'-'+t);if(el)el.style.display='none';});
+  document.querySelectorAll('.st').forEach(b=>b.classList.remove('on'));
+  document.getElementById(sec+'-'+tab).style.display='block';
+  btn.classList.add('on');
+  if(tab==='settings') renderStages();
+}
+
+function renderStages(){
+  const sl=document.getElementById('stage-list');
+  if(sl) sl.innerHTML=stages.map((s,i)=>`<div class="stag">${s}<button onclick="rmStage(${i})" aria-label="Удалить">&times;</button></div>`).join('');
+  const il=document.getElementById('itype-list');
+  if(il) il.innerHTML=itypes.map((t,i)=>`<div class="stag">${t}<button onclick="rmIType(${i})" aria-label="Удалить">&times;</button></div>`).join('');
+  updateSelects();
+}
+
+function updateSelects(){
+  document.querySelectorAll('[id^="ss"]').forEach(sel=>{
+    const cur=sel.value;
+    sel.innerHTML=stages.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('');
+  });
+}
+
+function addStage(){const i=document.getElementById('si'),v=i.value.trim();if(v&&!stages.includes(v)){stages.push(v);i.value='';renderStages();}}
+function rmStage(i){stages.splice(i,1);renderStages();}
+function addIType(){const i=document.getElementById('iti'),v=i.value.trim();if(v&&!itypes.includes(v)){itypes.push(v);i.value='';renderStages();}}
+function rmIType(i){itypes.splice(i,1);renderStages();}
+
+let projCnt=3;
+function addProj(){
+  const id=projCnt++;
+  const sel=`<select id="ss${id}">${stages.map(s=>`<option>${s}</option>`).join('')}</select>`;
+  document.getElementById('buro-body').insertAdjacentHTML('beforeend',
+    `<tr><td><input type="text" placeholder="Объект"/></td><td>${sel}</td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td><input type="number" value="0" onchange="calcRow(this)"/></td><td class="mc" style="color:var(--muted)">—</td><td class="dc" style="color:var(--muted)">—</td><td><span class="pill a">Новый</span></td><td><input type="text" placeholder="Комментарий"/></td></tr>`);
+}
+
+function calcRow(inp){
+  const tr=inp.closest('tr');
+  const ns=tr.querySelectorAll('input[type=number]');
+  const inc=parseFloat(ns[0].value)||0,exp=parseFloat(ns[1].value)||0;
+  const m=inc-inc*0.06-exp;
+  const d=m>0?m*0.4:0;
+  const mc=tr.querySelector('.mc'),dc=tr.querySelector('.dc');
+  if(mc){mc.textContent=m>0?Math.round(m).toLocaleString('ru'):'—';mc.style.color=m>0?'var(--green3)':'var(--muted)';}
+  if(dc){dc.textContent=d>0?Math.round(d).toLocaleString('ru'):'—';dc.style.color=d>0?'var(--navy2)':'var(--muted)';}
+}
+
+function calcApt(inp){
+  const tr=inp.closest('tr');
+  const ns=tr.querySelectorAll('input[type=number]');
+  if(ns.length<5)return;
+  const n=parseFloat(ns[0].value)||0,a=parseFloat(ns[1].value)||0;
+  const inc=parseFloat(ns[2].value)||0,comm=parseFloat(ns[3].value)||0,op=parseFloat(ns[4].value)||0;
+  const cr=parseFloat(ns[5]?ns[5].value:0)||0;
+  const prf=inc-comm-op,flow=prf-cr,load=a>0?Math.round(n/a*100):0;
+  const al=tr.querySelector('.al'),ap=tr.querySelector('.ap'),af=tr.querySelector('.af');
+  if(al){al.textContent=load+'%';al.style.color=load>60?'var(--green3)':load>40?'var(--gold)':'var(--red2)';}
+  if(ap){ap.textContent=prf.toLocaleString('ru');ap.style.color=prf>0?'var(--green3)':'var(--red2)';}
+  if(af){af.textContent=(flow>=0?'':'\u2212')+Math.abs(flow).toLocaleString('ru');af.style.color=flow>=0?'var(--green3)':'var(--red2)';}
+}
+
+function addCF(){document.getElementById('cf-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Бюро</option><option>Апарты</option><option>Личное</option><option>Долги</option><option>Другое</option></select></td><td><input type="text" placeholder="Описание"/></td><td><input type="number" style="color:var(--green3)"/></td><td><input type="number" style="color:var(--red2)"/></td><td><select><option>Ожидается</option><option>Факт</option><option>План</option></select></td><td><select><option>Средний</option><option>Высокий</option><option>Обязательный</option><option>Низкий</option></select></td></tr>`);}
+function addAptInc(){document.getElementById('apt-inc').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Троицкий</option><option>Куйбышева</option><option>Партнёрский</option></select></td><td><select><option>Booking.com</option><option>Airbnb</option><option>Островок</option><option>Авито</option><option>Прямая бронь</option></select></td><td><input type="number" style="color:var(--green3)"/></td><td><select><option>Ожидается</option><option>Факт</option></select></td><td><input type="text" placeholder="Примечание"/></td></tr>`);}
+function addApt(){document.getElementById('apt-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="Объект"/></td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td class="al" style="color:var(--muted)">—</td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td><input type="number" onchange="calcApt(this)"/></td><td class="ap" style="color:var(--muted)">—</td><td><input type="number" onchange="calcApt(this)"/></td><td class="af" style="color:var(--muted)">—</td></tr>`);}
+function addUlya(){document.getElementById('ulya-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Аренда (мес.)</option><option>Жизнь (нед.)</option><option>Учёба</option><option>Разовое</option></select></td><td><input type="number" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td><td><input type="text" placeholder="Примечание"/></td></tr>`);}
+function addLife(){document.getElementById('life-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="дд.мм"/></td><td><select><option>Здоровье/красота</option><option>Поддержка Славы/кот</option><option>Еда/быт</option><option>Обучение/психолог</option><option>Прочее</option></select></td><td><input type="text" placeholder="Описание"/></td><td><input type="number" style="color:var(--red2)"/></td><td><span class="pill a">План</span></td></tr>`);}
+function addDebt(){document.getElementById('debt-body').insertAdjacentHTML('beforeend',`<tr><td><input type="text" placeholder="Кредитор"/></td><td><select><option>Кредит</option><option>Займ</option><option>Апартаменты</option></select></td><td><input type="number" value="0"/></td><td><input type="number" value="0"/></td><td><input type="text" style="width:35px"/></td><td><input type="number" value="0" style="width:44px"/></td><td><select><option>Общий поток</option><option>Бюро</option><option>Апартаменты</option></select></td><td><span class="pill a">Средний</span></td></tr>`);}
+
+function addVoronka(){
+  const n=prompt('Клиент / объект:')||'Новый';
+  const s=parseInt(prompt('Сумма ₽:')||'0');
+  const p=parseInt(prompt('Вероятность %:')||'50');
+  const w=Math.round(s*p/100);
+  document.getElementById('vlist').insertAdjacentHTML('beforeend',`<div class="vbar-item"><div style="flex:0 0 110px;font-size:11px;font-weight:700">${n}</div><div style="flex:0 0 75px;font-size:11px;color:var(--muted)">${s.toLocaleString('ru')} ₽</div><div class="vbar"><div class="vbar-fill" style="width:${p}%"></div></div><div style="flex:0 0 28px;font-size:10px;color:var(--gold);font-weight:700">${p}%</div><div style="flex:0 0 80px;font-size:11px;color:var(--green3);font-weight:700;text-align:right">${w.toLocaleString('ru')} ₽</div></div>`);
+}
+
+let chartInst=null;
+function initChart(){
+  const ctx=document.getElementById('cashChart');
+  if(!ctx||!window.Chart)return;
+  if(chartInst)chartInst.destroy();
+  chartInst=new Chart(ctx,{type:'line',data:{labels:['18.05','19.05','21.05','22.05','24.05','28.05','31.05'],datasets:[{label:'Остаток',data:[150000,158500,111000,108000,63000,51750,83750],borderColor:'#3A6E52',backgroundColor:'rgba(58,110,82,0.07)',borderWidth:1.5,fill:true,tension:0.3,pointBackgroundColor:'#3A6E52',pointRadius:3},{label:'Мин. остаток',data:[120000,120000,120000,120000,120000,120000,120000],borderColor:'#822020',borderWidth:1,borderDash:[4,3],pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>(v/1000).toFixed(0)+'к',font:{size:10,family:"'Courier New',monospace"}},grid:{color:'rgba(122,92,16,0.1)'}},x:{ticks:{font:{size:10,family:"'Courier New',monospace"}},grid:{display:false}}}}});
+}
+
+function getData(){return{buro:{income:150000,margin:121000,maria:48400,voronka:600000},apt:{gross:200000,operProfit:95000,flow:-5000,load:48},life:{income:45400,expenses:93000,min:120000},debts:{total:0}};}
+function exportCSV(){
+  const d=getData();
+  const rows=[['Раздел','Показатель','Значение'],['Бюро','Приход',d.buro.income],['Бюро','Маржа',d.buro.margin],['Бюро','Доход Марии',d.buro.maria],['Бюро','Воронка',d.buro.voronka],['Апарты','Доход',d.apt.gross],['Апарты','Прибыль',d.apt.operProfit],['Апарты','Поток',d.apt.flow],['Апарты','Загрузка',d.apt.load],['Жизнь','Доходы',d.life.income],['Жизнь','Расходы',d.life.expenses],['Жизнь','Минимум',d.life.min],['Долги','Остаток',d.debts.total]];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download='shtab_may_2026.csv';a.click();
+}
+function exportJSON(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'}));
+  a.download='shtab_may_2026.json';a.click();
+}
+function copyData(){
+  const d=getData();
+  const t=`ФИНАНСОВЫЙ ШТАБ МАЙ 2026\nБЮРО: приход ${d.buro.income.toLocaleString('ru')} руб, маржа ${d.buro.margin.toLocaleString('ru')} руб, доход Марии ${d.buro.maria.toLocaleString('ru')} руб, воронка ${d.buro.voronka.toLocaleString('ru')} руб\nАПАРТЫ: доход ${d.apt.gross.toLocaleString('ru')} руб, поток ${d.apt.flow.toLocaleString('ru')} руб, загрузка ${d.apt.load}%\nЖИЗНЬ: доходы ${d.life.income.toLocaleString('ru')} руб, расходы ${d.life.expenses.toLocaleString('ru')} руб, минимум ${d.life.min.toLocaleString('ru')} руб`;
+  navigator.clipboard.writeText(t).then(()=>{const m=document.getElementById('cmsg');m.style.display='block';setTimeout(()=>m.style.display='none',3000);});
+}
+
+setTimeout(updateSelects,150);
+</script>
